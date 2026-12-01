@@ -22,6 +22,7 @@ python -m flask --app flask_app init-db
 
 # Keep a single worker for this small SQLite-backed demo; threads handle readers.
 exec gunicorn \
+    --no-control-socket \
     --bind 0.0.0.0:8000 \
     --workers 1 \
     --threads 4 \
