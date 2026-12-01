@@ -1,5 +1,9 @@
 # Lam's Flask Portfolio — Mini Project A
 
+[**Open the live Flask portfolio**](https://lamportfolio.pythonanywhere.com/) · [**Inspect the source**](https://github.com/AndrewLamSingapore/lam-flask-portfolio)
+
+The site is publicly hosted on PythonAnywhere with a live SQLite-backed guestbook. Treat the guestbook as a coursework demonstration: do not include private contact information or sensitive details in public messages.
+
 A responsive, single-page portfolio with a **working guestbook** backed by **SQLite**. Built for the class assignment *Portfolio Website and Simple Web App in Python using Flask*.
 
 ![Project overview](docs/project-preview.svg)
