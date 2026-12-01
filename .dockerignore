@@ -1,0 +1,11 @@
+# Keep private settings, databases, virtual environments and Git history out of images.
+# Only the runtime files below are sent to the Docker build.
+**
+!flask_app.py
+!requirements.txt
+!requirements-container.txt
+!docker-entrypoint.sh
+!templates/
+!templates/**
+!static/
+!static/**
