@@ -74,6 +74,10 @@ startup and persists guestbook messages in a named volume. See **[DOCKER.md](DOC
 for Windows/macOS/Linux setup, the private session key, smoke tests and safe
 shutdown. It runs independently of PythonAnywhere.
 
+To publish a second, HTTPS-enabled container instance with a persistent SQLite
+guestbook, follow **[RAILWAY.md](RAILWAY.md)** for Railway's GitHub connection,
+service variables, volume and public domain settings.
+
 ## Personalise your content
 
 | Change | Where |

@@ -8,6 +8,14 @@ if [ "${#SECRET_KEY}" -lt 32 ] || [ "$SECRET_KEY" = "replace-with-a-long-random-
     exit 1
 fi
 
+# Railway mounts its persistent volumes as root. With RAILWAY_RUN_UID=0,
+# repair ownership of the SQLite directory, then run the app as 'app'.
+# Normal Docker Compose starts directly as 'app' and skips this block.
+if [ "$(id -u)" -eq 0 ]; then
+    chown -R app:app /app/instance
+    exec gosu app sh /app/docker-entrypoint.sh
+fi
+
 # create_all() is safe on an existing database: it creates missing tables,
 # but never deletes the persisted guestbook records.
 python -m flask --app flask_app init-db

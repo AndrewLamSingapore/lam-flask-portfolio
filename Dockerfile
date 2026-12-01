@@ -9,6 +9,12 @@ WORKDIR /app
 COPY requirements.txt requirements-container.txt ./
 RUN python -m pip install --disable-pip-version-check -r requirements-container.txt
 
+# Railway mounts persistent volumes as root. gosu lets the startup script
+# adjust a newly mounted volume and then drop privileges before running Flask.
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends gosu && \
+    rm -rf /var/lib/apt/lists/*
+
 RUN groupadd --system app && \
     useradd --system --gid app --home-dir /app --shell /usr/sbin/nologin app && \
     mkdir -p /app/instance && \
