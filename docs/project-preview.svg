@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Stylized preview of Lam's portfolio landing page">
+  <rect width="1200" height="520" rx="20" fill="#0b1716"/>
+  <path d="M0 75H1200" stroke="#355146"/>
+  <circle cx="66" cy="37" r="23" fill="none" stroke="#c5d6ca"/>
+  <text x="55" y="49" font-size="31" fill="white" font-family="Arial" font-weight="bold">L</text>
+  <text x="72" y="49" font-size="31" fill="#cbef82" font-family="Arial" font-weight="bold">.</text>
+  <text x="102" y="45" font-size="17" fill="#f0f2e8" font-family="Arial" font-weight="bold">LAM / PORTFOLIO</text>
+  <text x="805" y="43" font-size="14" fill="#b8c9ba" font-family="Arial">ABOUT</text>
+  <text x="905" y="43" font-size="14" fill="#b8c9ba" font-family="Arial">WORK</text>
+  <text x="995" y="43" font-size="14" fill="#b8c9ba" font-family="Arial">CONTACT</text>
+  <text x="62" y="152" font-size="14" fill="#a8cab3" font-family="Arial" letter-spacing="3">01 / INTRODUCTION</text>
+  <text x="55" y="250" font-size="80" fill="#f2f0e6" font-family="Arial" font-weight="bold" letter-spacing="-5">Curiosity</text>
+  <text x="55" y="330" font-size="80" fill="#f2f0e6" font-family="Arial" font-weight="bold" letter-spacing="-5">turned into</text>
+  <text x="55" y="412" font-size="85" fill="#cbef82" font-family="Arial" font-style="italic" font-weight="bold" letter-spacing="-6">code.</text>
+  <rect x="665" y="99" width="481" height="375" fill="#16382e" stroke="#5a7764"/>
+  <circle cx="906" cy="286" r="169" fill="none" stroke="#4a725a" stroke-width="1"/>
+  <circle cx="906" cy="286" r="123" fill="none" stroke="#83a57a" stroke-dasharray="6 7"/>
+  <circle cx="906" cy="286" r="89" fill="none" stroke="#cbef82" stroke-opacity=".7"/>
+  <circle cx="906" cy="286" r="57" fill="#cbef82"/>
+  <text x="878" y="310" font-size="71" font-family="Arial" fill="#113c2b" font-weight="bold">V</text>
+  <circle cx="806" cy="218" r="6" fill="#cbef82"/>
+  <text x="697" y="133" font-size="12" fill="#d8e6d5" font-family="Arial" letter-spacing="2">EXPLORATION / 001</text>
+  <text x="697" y="440" font-size="11" fill="#b9cbbf" font-family="Arial" letter-spacing="1">HUMAN CURIOSITY × MACHINE INTELLIGENCE</text>
+</svg>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found — {{ site_name }}{% endblock %}
+{% block content %}
+<section class="shell missing-page">
+  <p class="eyebrow">A SMALL DETOUR</p>
+  <h1>404<span class="accent">.</span></h1>
+  <p>Looks like that page hasn't been built yet.</p>
+  <a class="button button-light" href="{{ url_for('home') }}">Return to the portfolio <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1716">
+  <meta name="description" content="Lam's portfolio: exploring software, AI, aquatic intelligence, and Python Flask.">
+  <title>{% block title %}{{ site_name }} — Code, Curiosity & Creative Thinking{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="shell nav-shell">
+      <a class="brand" href="{{ url_for('home') }}" aria-label="{{ site_name }} — Home">
+        <span class="brand-mark">L<span class="brand-dot">.</span></span>
+        <span class="brand-word">{{ site_name }} <span class="brand-sup">/ PORTFOLIO</span></span>
+      </a>
+      <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="{{ url_for('home') }}#about">About</a>
+        <a href="{{ url_for('home') }}#work">Selected work</a>
+        <a href="{{ url_for('home') }}#toolkit">Toolkit</a>
+        <a href="{{ url_for('home') }}#guestbook">Guestbook</a>
+        <a class="nav-cta" href="{{ url_for('home') }}#contact">Let's connect <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="footer-brand" href="#top">L<span>.</span></a>
+      <p>Designed with curiosity. Built with Python, Flask & SQLite.</p>
+      <div class="footer-right"><span>© {{ current_year }} {{ site_name }}</span><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

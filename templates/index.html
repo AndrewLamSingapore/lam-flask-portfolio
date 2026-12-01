@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-mesh" aria-hidden="true"></div>
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <div class="status-pill"><span class="status-light"></span> OPEN TO LEARNING · ALWAYS BUILDING</div>
+      <p class="eyebrow hero-eyebrow"><span>01 / INTRODUCTION</span><span class="eyebrow-line"></span><span>WELCOME</span></p>
+      <h1 id="hero-heading">Curiosity<br>turned into <em>code<span class="accent">.</span></em></h1>
+      <p class="hero-lede">Hi, I'm <strong>{{ site_name }}</strong>. I'm exploring how software, artificial intelligence, and thoughtful design can make complicated things feel simple.</p>
+      <div class="hero-actions">
+        <a class="button button-lime" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#about">A little about me <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-bottom"><span class="tiny-cross">✳</span><span>PYTHON / FLASK / IDEAS IN MOTION</span></div>
+    </div>
+    <div class="hero-art" aria-label="Abstract graphic inspired by aquatic intelligence and data visualization">
+      <div class="art-topline"><span>EXPLORATION / 001</span><span class="art-stars" aria-hidden="true">✳ ✳ ✳</span></div>
+      <div class="orbital-field" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="orbit-axis orbit-x"></div><div class="orbit-axis orbit-y"></div>
+        <div class="orbital-core"><span>V</span><small>+ AI</small></div>
+        <div class="orbit-dot orbit-dot-one"></div><div class="orbit-dot orbit-dot-two"></div>
+        <span class="orbit-label orbit-label-one">SIGNAL / 01</span><span class="orbit-label orbit-label-two">OBSERVE → LEARN</span>
+      </div>
+      <div class="art-bottomline"><span>HUMAN CURIOSITY × MACHINE INTELLIGENCE</span><span class="art-coordinates">00° / ∞</span></div>
+      <div class="art-corner" aria-hidden="true">↗</div>
+    </div>
+  </div>
+  <div class="shell hero-rail"><span>SCROLL TO DISCOVER</span><div class="rail-rule"></div><span>PORTFOLIO / 2026</span></div>
+</section>
+
+<section class="about section-pad" id="about" aria-labelledby="about-heading">
+  <div class="shell about-layout">
+    <div class="section-aside"><span class="section-number">/ 01</span><span class="section-key">THE PERSON BEHIND THE SCREEN</span></div>
+    <div class="about-main">
+      <p class="eyebrow dark-eyebrow">A LITTLE ABOUT ME</p>
+      <h2 id="about-heading">I like asking <span class="underline-swoosh">what if?</span><br>Then finding a way to build it.</h2>
+      <div class="about-lower">
+        <p>I'm a curious learner with an interest in Python, web development, AI, and aquatic technology. I enjoy turning questions into working experiments — one small, useful step at a time.</p>
+        <div class="about-note"><span class="asterisk">✳</span><p>This website is one of those experiments: a portfolio built with Flask, connected to a real SQLite database, and ready for the web.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work section-pad" id="work" aria-labelledby="work-heading">
+  <div class="shell">
+    <div class="section-heading light-heading">
+      <div><p class="eyebrow">/ 02 — SELECTED WORK</p><h2 id="work-heading">Ideas taking<br><em>shape.</em></h2></div>
+      <p>Not everything starts as a finished product. Some of the most interesting work begins with a question worth exploring.</p>
+    </div>
+    <div class="project-grid">
+      <article class="project-card project-feature">
+        <div class="project-visual visual-velyqua">
+          <div class="visual-grid" aria-hidden="true"></div>
+          <div class="visual-meta"><span>CONCEPT EXPLORATION</span><span>001 ↗</span></div>
+          <div class="water-wave wave-back" aria-hidden="true"></div><div class="water-wave wave-front" aria-hidden="true"></div>
+          <div class="project-monogram" aria-hidden="true">V<span>.</span></div>
+          <div class="visual-caption">WHERE AQUATIC SYSTEMS<br>MEET INTELLIGENT TECHNOLOGY</div>
+        </div>
+        <div class="project-description"><div><div class="project-tags"><span>AI RESEARCH</span><span>AQUATIC TECHNOLOGY</span></div><h3>VELYQUA <span class="project-arrow" aria-hidden="true">↗</span></h3><p>Exploring ideas at the intersection of aquatic sensing, fish physiology, prediction, and AI-assisted systems. An evolving area of interest, not a claim of a finished product.</p></div><span class="project-state">EXPLORATION IN PROGRESS</span></div>
+      </article>
+      <article class="project-card project-secondary">
+        <div class="project-visual visual-flask">
+          <div class="visual-meta"><span>BUILT WITH PYTHON</span><span>002 ↗</span></div>
+          <div class="browser-art" aria-hidden="true"><div class="browser-toolbar"><span></span><span></span><span></span><i></i></div><div class="browser-content"><b>HELLO, WORLD<span>.</span></b><div class="fake-line wide"></div><div class="fake-line short"></div><div class="fake-button">FLASK + SQLITE ↗</div></div></div>
+          <span class="browser-shape" aria-hidden="true">{ }</span>
+        </div>
+        <div class="project-description"><div><div class="project-tags"><span>PYTHON</span><span>FLASK</span><span>SQLITE</span></div><h3>This Portfolio <span class="project-arrow" aria-hidden="true">↗</span></h3><p>A practical web development project: templated pages, responsive design, and a guestbook powered by a real database.</p></div><span class="project-state">MINI PROJECT A · LIVE CODE</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="toolkit section-pad" id="toolkit" aria-labelledby="toolkit-heading">
+  <div class="shell toolkit-layout">
+    <div><p class="eyebrow dark-eyebrow">/ 03 — THE TOOLKIT</p><h2 id="toolkit-heading">Learning by<br><em>doing.</em></h2><p>Every project is an opportunity to learn a new skill, test an assumption, or see an idea from another angle.</p></div>
+    <div class="skill-list" role="list">
+      <div class="skill-row" role="listitem"><span class="skill-num">01</span><span class="skill-name">Python <small>Programming & logic</small></span><span class="skill-icon" aria-hidden="true">↗</span></div>
+      <div class="skill-row" role="listitem"><span class="skill-num">02</span><span class="skill-name">Flask <small>Web applications</small></span><span class="skill-icon" aria-hidden="true">↗</span></div>
+      <div class="skill-row" role="listitem"><span class="skill-num">03</span><span class="skill-name">SQLite <small>Working with data</small></span><span class="skill-icon" aria-hidden="true">↗</span></div>
+      <div class="skill-row" role="listitem"><span class="skill-num">04</span><span class="skill-name">Git & GitHub <small>Version control</small></span><span class="skill-icon" aria-hidden="true">↗</span></div>
+      <div class="skill-row" role="listitem"><span class="skill-num">05</span><span class="skill-name">AI Systems <small>Research & exploration</small></span><span class="skill-icon" aria-hidden="true">↗</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="guestbook section-pad" id="guestbook" aria-labelledby="guestbook-heading">
+  <div class="shell guestbook-layout">
+    <div class="guestbook-info"><p class="eyebrow">/ 04 — AN OPEN CONVERSATION</p><h2 id="guestbook-heading">Leave a<br><em>little note.</em></h2><p>What are you working on? Got a question or idea? Add a message to the guestbook below — it will be saved using Flask and SQLite.</p><div class="guestbook-ornament" aria-hidden="true">✳</div></div>
+    <div class="guestbook-panel">
+      <div class="panel-head"><span>THE GUESTBOOK</span><span class="panel-live"><span></span> DATABASE CONNECTED</span></div>
+      {% with flashes = get_flashed_messages(with_categories=true) %}
+        {% for category, message in flashes %}<p role="status" class="flash flash-{{ category }}">{{ message }}</p>{% endfor %}
+      {% endwith %}
+      <form class="comment-form" action="{{ url_for('add_comment') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="honey-field" aria-hidden="true"><label for="website">Do not fill this out</label><input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></div>
+        <label for="visitor-name">YOUR NAME <span>(OPTIONAL)</span></label>
+        <input type="text" id="visitor-name" name="name" maxlength="40" placeholder="How should I call you?" autocomplete="name">
+        <label for="visitor-message">YOUR MESSAGE <span>(2–500 CHARACTERS)</span></label>
+        <textarea id="visitor-message" name="message" minlength="2" maxlength="500" rows="4" required placeholder="Share a thought, question, or hello..."></textarea>
+        <div class="form-footer"><span class="char-count" id="char-count">0 / 500</span><button type="submit" class="button button-dark">Post message <span aria-hidden="true">↗</span></button></div>
+      </form>
+      <div class="message-board"><div class="board-header"><h3>Recent messages</h3><span>{{ comments|length }} SHOWN</span></div>
+        {% if comments %}
+          <ul class="messages">
+            {% for comment in comments %}
+              <li class="message"><span class="avatar" aria-hidden="true">{{ comment.author[:1]|upper }}</span><div class="message-copy"><div class="message-header"><strong>{{ comment.author }}</strong><time datetime="{{ comment.created_at.isoformat() }}">{{ comment.created_at.strftime('%d %b %Y') }}</time></div><p>{{ comment.body }}</p></div></li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="empty-messages"><span aria-hidden="true">✳</span><p>A blank page, full of possibility.<br>Be the first to leave a note.</p></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-heading">
+  <div class="shell contact-inner"><p class="eyebrow">/ 05 — WHAT'S NEXT?</p><h2 id="contact-heading">Good things start<br>with a <em>conversation.</em></h2><p>Whether it's a curious idea, a Python question, or just a friendly hello — let's keep learning.</p>
+    <div class="contact-actions">
+      {% if contact_email %}<a class="button button-lime" href="mailto:{{ contact_email }}">Send an email ↗</a>{% endif %}
+      {% if linkedin_url %}<a class="button button-outline" href="{{ linkedin_url }}" target="_blank" rel="noopener noreferrer">Find me on LinkedIn ↗</a>{% endif %}
+      {% if not contact_email and not linkedin_url %}<a class="button button-lime" href="#guestbook">Say hello in the guestbook ↗</a>{% endif %}
+    </div>
+    <div class="contact-signoff"><span>STAY CURIOUS.</span><span>KEEP BUILDING. ↗</span></div>
+  </div>
+</section>
+{% endblock %}
