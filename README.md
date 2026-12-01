@@ -133,3 +133,9 @@ The [PythonAnywhere deployment](https://lamportfolio.pythonanywhere.com/) is the
 ## License
 
 This starter project is provided for learning and customisation. Replace placeholder content with information you want to make public.
+
+## Cinematic experience standard
+
+[Shared Authority cinematic design standard](https://github.com/AndrewLamSingapore/authority-engine/blob/main/docs/CINEMATIC-STANDARD.md) · [Cinematic showcase source](https://github.com/AndrewLamSingapore/authority-engine/blob/main/src/pages/CinematicShowcase.jsx).
+
+The coursework interface remains responsive and accessible; the [SVG project preview](docs/project-preview.svg) is a suitable lightweight visual aid. Use cinematic presentation only on the public portfolio surface, not in guestbook input or moderation. The GitHub source and externally hosted PythonAnywhere deployment are separate publication targets.
