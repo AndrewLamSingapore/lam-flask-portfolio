@@ -1,8 +1,8 @@
-# Lam's Flask Portfolio — Mini Project A
+# Lam's Flask Portfolio — Flask and SQLite Coursework
 
-[**Open the live Flask portfolio**](https://lamportfolio.pythonanywhere.com/) · [**Inspect the source**](https://github.com/AndrewLamSingapore/lam-flask-portfolio)
+[**Open the published Flask demo**](https://lamportfolio.pythonanywhere.com/) · [**Inspect the source**](https://github.com/AndrewLamSingapore/lam-flask-portfolio)
 
-The site is publicly hosted on PythonAnywhere with a live SQLite-backed guestbook. Treat the guestbook as a coursework demonstration: do not include private contact information or sensitive details in public messages.
+This coursework repository links to a PythonAnywhere deployment with a SQLite-backed guestbook. Check the external site's availability before sharing it as a live demonstration. Never include private contact information or sensitive details in public guestbook messages.
 
 A responsive, single-page portfolio with a **working guestbook** backed by **SQLite**. Built for the class assignment *Portfolio Website and Simple Web App in Python using Flask*.
 
@@ -101,40 +101,29 @@ These examples work on macOS/Linux Bash (Windows PowerShell uses `$env:VARIABLE=
 
 ```bash
 export PORTFOLIO_NAME="Lam"
-export PORTFOLIO_LINKEDIN="https://www.linkedin.com/in/YOUR-PROFILE/"
+export PORTFOLIO_LINKEDIN="https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/"
 export PORTFOLIO_EMAIL="you@example.com"
 ```
 
 For a stable session secret across restarts, also set `SECRET_KEY` to a securely generated random value. A random secret is created automatically when unset, but it changes at restart and logs visitors out. The `.env.example` file is only a reference: this project does **not** automatically load `.env` files.
 
-## Git & GitHub: fulfil Task A
+## Git and GitHub
 
-Run these commands **inside `lam-flask-portfolio`**:
+This coursework project is already public at [AndrewLamSingapore/lam-flask-portfolio](https://github.com/AndrewLamSingapore/lam-flask-portfolio). Clone the existing repository rather than creating another copy:
 
 ```bash
-git init
-git branch -M main
-git add .
-git commit -m "Build Flask portfolio with SQLite guestbook"
+git clone https://github.com/AndrewLamSingapore/lam-flask-portfolio.git
+cd lam-flask-portfolio
 git status
 ```
 
-`git status` should say your working tree is clean. To back up your code to GitHub, create a new *empty* repository called `lam-flask-portfolio` in your own GitHub account, then:
+Keep local guestbook data and credentials out of Git. **Never commit `instance/comments.db`, `.env`, or private API keys.** The `.gitignore` excludes these files.
 
-```bash
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/lam-flask-portfolio.git
-git push -u origin main
-```
+## Deployment and maintenance
 
-Replace the placeholder with your real username. GitHub may prompt for browser authentication or an appropriate token; do not paste passwords or tokens into files. **Never commit `instance/comments.db`, `.env`, or private API keys.** The `.gitignore` already excludes them.
+The [PythonAnywhere deployment](https://lamportfolio.pythonanywhere.com/) is the published coursework destination. See [PYTHONANYWHERE.md](PYTHONANYWHERE.md) for the WSGI, virtual environment, SQLite, static-file and maintenance instructions. Verify the endpoint and guestbook before presenting them as currently available.
 
-## Deploy the site for your lecturer
-
-Follow **[PYTHONANYWHERE.md](PYTHONANYWHERE.md)**. It includes the upload route, virtual environment, database creation, WSGI configuration, static file mapping, troubleshooting, and a final submission checklist.
-
-You will submit your personal public URL, for example `https://YOUR_USERNAME.pythonanywhere.com/`, in the Canvas assignment. The URL is an example; your site is not live until you complete deployment.
-
-## Notes for class
+## Technical limitations
 
 - SQLite is appropriate for this small coursework site. PythonAnywhere warns that it is not a good choice for busy, multi-worker production websites.
 - This guestbook is public. Avoid publishing private contact details in comments; for a public long-term site, add moderation or disable the form when you no longer need it for coursework.
