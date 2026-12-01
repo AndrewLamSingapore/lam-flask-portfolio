@@ -1,0 +1,20 @@
+services:
+  portfolio:
+    build: .
+    image: lam-flask-portfolio:local
+    init: true
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in a local .env file}
+      APP_DATABASE_PATH: /app/instance/comments.db
+      PORTFOLIO_NAME: ${PORTFOLIO_NAME:-Lam}
+      PORTFOLIO_LINKEDIN: ${PORTFOLIO_LINKEDIN:-}
+      PORTFOLIO_EMAIL: ${PORTFOLIO_EMAIL:-}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-0}
+    volumes:
+      - comments_data:/app/instance
+    restart: unless-stopped
+
+volumes:
+  comments_data:

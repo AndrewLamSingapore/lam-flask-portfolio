@@ -67,6 +67,13 @@ python -m pytest -q
 
 Tests verify that the portfolio renders, comments persist, validation works, HTML is escaped, CSRF prevents unauthorised posts, and essential security headers are set.
 
+## Run the same app in Docker
+
+The optional Docker version uses a non-root Gunicorn server, initializes SQLite on
+startup and persists guestbook messages in a named volume. See **[DOCKER.md](DOCKER.md)**
+for Windows/macOS/Linux setup, the private session key, smoke tests and safe
+shutdown. It runs independently of PythonAnywhere.
+
 ## Personalise your content
 
 | Change | Where |
