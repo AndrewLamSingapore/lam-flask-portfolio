@@ -8,6 +8,12 @@ A responsive, single-page portfolio with a **working guestbook** backed by **SQL
 
 ![Project overview](docs/project-preview.svg)
 
+<!-- portfolio-public-update-20261202 -->
+## Wider portfolio
+
+This repository remains an independent Flask and SQLite coursework demonstration, not the canonical professional portfolio. Explore the [current professional portfolio](https://authority-engine-app.vercel.app/), [GitHub project directory and release register](https://github.com/AndrewLamSingapore/AndrewLamSingapore#portfolio-release-update--2-december-2026), or [LinkedIn profile](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/). No new Flask deployment or live guestbook validation is claimed.
+<!-- /portfolio-public-update-20261202 -->
+
 ## What you get
 
 - Home, About, Selected Work, Toolkit, Guestbook, and Contact sections.
