@@ -145,3 +145,13 @@ This starter project is provided for learning and customisation. Replace placeho
 [Shared Authority cinematic design standard](https://github.com/AndrewLamSingapore/authority-engine/blob/main/docs/CINEMATIC-STANDARD.md) · [Cinematic showcase source](https://github.com/AndrewLamSingapore/authority-engine/blob/main/src/pages/CinematicShowcase.jsx).
 
 The coursework interface remains responsive and accessible; the [SVG project preview](docs/project-preview.svg) is a suitable lightweight visual aid. Use cinematic presentation only on the public portfolio surface, not in guestbook input or moderation. The GitHub source and externally hosted PythonAnywhere deployment are separate publication targets.
+
+<!-- portfolio-cinematic-alignment-20261202 -->
+## The wider journey — from experience to possibility
+
+Flask and SQLite coursework supporting the applied cloud learning journey. This is one chapter in Andrew Lam's wider work connecting operations experience, applied AI, scientific curiosity and ongoing cloud engineering learning.
+
+[Follow the cinematic journey](https://authority-engine-app.vercel.app/cinematic) · [Inspect operating evidence](https://authority-engine-app.vercel.app/evidence) · [Explore the complete GitHub portfolio](https://github.com/AndrewLamSingapore) · [Connect on LinkedIn](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/)
+
+Sky Tablet's Project Genesis and Authority Engine's updated cinematic journey have been merged in source; deployment and independent acceptance remain separate. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
+<!-- /portfolio-cinematic-alignment-20261202 -->
