@@ -9,6 +9,18 @@ A responsive, single-page portfolio with a **working guestbook** backed by **SQL
 ![Project overview](docs/project-preview.svg)
 
 <!-- portfolio-public-update-20261202 -->
+## How it works — public engine and evidence
+
+**Flask and SQLite coursework — template rendering, validated public guestbook and deployment exercises.**
+
+**Decision/data flow:** Browser request → Flask route → input validation and CSRF/honeypot → SQLite comment persistence → escaped template response.
+
+**Inspect the implementation:** [Flask app](flask_app.py), [template](templates/index.html), [tests](tests/test_app.py), [container guide](DOCKER.md), [deployment](PYTHONANYWHERE.md).
+
+**Reproduce and understand the limits:** Run `python -m pytest -q` after following the documented setup. Coursework, not the canonical portfolio or a production-scale backend. Guestbook is public; never enter sensitive information. Current external deployment is not independently verified here.
+
+[Public CI history](https://github.com/AndrewLamSingapore/lam-flask-portfolio/actions) · [Reviewed source](https://github.com/AndrewLamSingapore/lam-flask-portfolio/tree/7fa1303288cb05ffadbb1412c0d6d39128e30930). Source, CI, deployment and independent outcomes are distinct. Keep credentials, private database contents and session material outside public source.
+
 ## Wider portfolio
 
 This repository remains an independent Flask and SQLite coursework demonstration, not the canonical professional portfolio. Explore the [current professional portfolio](https://authority-engine-app.vercel.app/), [GitHub project directory and release register](https://github.com/AndrewLamSingapore/AndrewLamSingapore#portfolio-release-update--2-december-2026), or [LinkedIn profile](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/). No new Flask deployment or live guestbook validation is claimed.
