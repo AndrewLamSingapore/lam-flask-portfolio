@@ -2,7 +2,7 @@
 
 [**Open the published Flask demo**](https://lamportfolio.pythonanywhere.com/) · [**Inspect the source**](https://github.com/AndrewLamSingapore/lam-flask-portfolio)
 
-This coursework repository links to a PythonAnywhere deployment with a SQLite-backed guestbook. Check the external site's availability before sharing it as a live demonstration. Never include private contact information or sensitive details in public guestbook messages.
+This coursework repository links to a PythonAnywhere deployment with a SQLite-backed guestbook. On 3 December 2026 the learner demonstrated the live PythonAnywhere scratchpad, authenticated posting and preserved Part A comment, and reported submitting the assignment. Grading remains pending. Never include private contact information or sensitive details in public guestbook messages.
 
 A responsive public portfolio introduction and separate authenticated scratchpad backed by **SQLite**. Built for the class assignment *Portfolio Website and Simple Web App in Python using Flask*.
 
@@ -17,18 +17,28 @@ A responsive public portfolio introduction and separate authenticated scratchpad
 
 **Inspect the implementation:** [Flask app](flask_app.py), [template](templates/index.html), [tests](tests/test_app.py), [container guide](DOCKER.md), [deployment](PYTHONANYWHERE.md).
 
-**Reproduce and understand the limits:** Run `python -m pytest -q` after following the documented setup. Coursework, not the canonical portfolio or a production-scale backend. Guestbook is public; never enter sensitive information. Current external deployment is not independently verified here.
+**Reproduce and understand the limits:** Run `python -m pytest -q` after following the documented setup. Coursework, not the canonical portfolio or a production-scale backend. Guestbook is public; never enter sensitive information. The learner's live browser evidence is recorded below; independent runtime verification and final live logout evidence remain separate.
 
-[Public CI history](https://github.com/AndrewLamSingapore/lam-flask-portfolio/actions) · [Reviewed source](https://github.com/AndrewLamSingapore/lam-flask-portfolio/tree/7fa1303288cb05ffadbb1412c0d6d39128e30930). Source, CI, deployment and independent outcomes are distinct. Keep credentials, private database contents and session material outside public source.
+[Public CI history](https://github.com/AndrewLamSingapore/lam-flask-portfolio/actions) · [Reviewed source](https://github.com/AndrewLamSingapore/lam-flask-portfolio/tree/c74733c6781c51be4e9ce47b6cd5c5cb5c06a87e). Source, CI, deployment and independent outcomes are distinct. Keep credentials, private database contents and session material outside public source.
 
 ## Wider portfolio
 
-This repository remains an independent Flask and SQLite coursework demonstration, not the canonical professional portfolio. Explore the [current professional portfolio](https://authority-engine-app.vercel.app/), [GitHub project directory and release register](https://github.com/AndrewLamSingapore/AndrewLamSingapore#portfolio-release-update--2-december-2026), or [LinkedIn profile](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/). No new Flask deployment or live guestbook validation is claimed.
+This repository remains an independent Flask and SQLite coursework demonstration, not the canonical professional portfolio. Explore the [current professional portfolio](https://authority-engine-app.vercel.app/), [GitHub project directory and release register](https://github.com/AndrewLamSingapore/AndrewLamSingapore#my-work-and-study-journey), or [LinkedIn profile](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/). The Part B deployment was demonstrated by the learner on 3 December 2026.
 <!-- /portfolio-public-update-20261202 -->
 
 ## Mini Project B
 
-[**Part B upgrade and PythonAnywhere submission guide**](MINI_PROJECT_B.md) — login/logout, hashed user passwords, server-side authorisation, separate scratchpad, and an interactive user-creation command. Existing Part A comments are preserved through an additive database upgrade. Run the upgrade and create the assigned test account on the host before submitting. The original Part A deployment instructions are retained as historical setup context; follow the Part B guide for updates.
+[**Part B upgrade and PythonAnywhere submission guide**](MINI_PROJECT_B.md) — login/logout, hashed user passwords, server-side authorisation, separate scratchpad, and an interactive user-creation command. Existing Part A comments are preserved through an additive database upgrade. For a new installation, run the upgrade and create the assigned test account on the host before submitting. The original Part A deployment instructions are retained as historical setup context; follow the Part B guide for updates.
+
+## Coursework milestone — 3 December 2026
+
+- [Merged Part B implementation](https://github.com/AndrewLamSingapore/lam-flask-portfolio/pull/7), revision `c74733c6781c51be4e9ce47b6cd5c5cb5c06a87e`.
+- [Successful regression and Docker persistence workflow](https://github.com/AndrewLamSingapore/lam-flask-portfolio/actions/runs/47010960505) on the reviewed PR head.
+- Learner-provided console and browser evidence: existing SQLite backup, schema upgrade, coursework user creation, successful login and authenticated comment with a username and timestamp, and preserved original Part A comment.
+- Assignment submitted to the school on 3 December 2026, as reported by the learner. Grade, lecturer acceptance of SQLite and final live logout/refresh checks are not established here.
+- AI-assisted coursework; no production security certification or independent authorship claim. Known coursework account credentials are not published; remove or disable the demo account after grading, with instructor access requirements respected.
+
+[Portfolio](https://lamportfolio.pythonanywhere.com/) · [Scratchpad](https://lamportfolio.pythonanywhere.com/scratchpad) · [Login](https://lamportfolio.pythonanywhere.com/login)
 
 ## What you get
 
@@ -169,5 +179,5 @@ Flask and SQLite coursework supporting the applied cloud learning journey. This 
 
 [Follow the cinematic journey](https://authority-engine-app.vercel.app/cinematic) · [Inspect operating evidence](https://authority-engine-app.vercel.app/evidence) · [Explore the complete GitHub portfolio](https://github.com/AndrewLamSingapore) · [Connect on LinkedIn](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/)
 
-Sky Tablet's Project Genesis and Authority Engine's updated cinematic journey have been merged in source; deployment and independent acceptance remain separate. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
+Authority Engine's updated cinematic journey has merged and its Maxwell V2 revision was confirmed READY. Genesis V1–V7 remains a source candidate with a hosting gate; deployment and independent acceptance remain separate. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
 <!-- /portfolio-cinematic-alignment-20261202 -->
