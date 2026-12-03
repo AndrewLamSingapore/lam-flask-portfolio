@@ -18,6 +18,12 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Run isolated Part B regression tests
+        run: |
+          python3 -m venv /tmp/lam-test-venv
+          /tmp/lam-test-venv/bin/python -m pip install -r requirements-dev.txt
+          /tmp/lam-test-venv/bin/python -m pytest -q
+
       - name: Generate test-only session secret
         run: |
           printf 'SECRET_KEY=%s\nSESSION_COOKIE_SECURE=0\n' "$(python3 -c 'import secrets; print(secrets.token_hex(32))')" > .env
