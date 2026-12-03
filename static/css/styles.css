@@ -156,3 +156,11 @@ h1,h2,h3,p { margin-top: 0; }
   .section-pad { padding-block: 75px; }.section-heading h2,.toolkit h2,.guestbook h2,.contact h2 { font-size: clamp(52px,12vw,72px); }.about h2 { font-size: clamp(43px,11vw,67px); }.about-lower { grid-template-columns: 1fr; gap: 19px; }.about-lower > p { font-size: 16px; }.section-heading { align-items: start; flex-direction: column; gap: 16px; }.section-heading > p { max-width: 420px; }.project-grid { grid-template-columns: 1fr; gap: 21px; }.project-visual { height: 320px; }.project-description { min-height: 245px; }.visual-caption { font-size: 10px; }.project-monogram { font-size: 145px; }.browser-art { width: 77%; }.guestbook-panel { padding: 20px; box-shadow: 6px 6px 0 #dce6d7; }.panel-head { flex-wrap: wrap; }.form-footer { align-items: start; }.button-dark { padding: 13px 14px; gap: 14px; }.contact-inner { padding-top: 80px; }.contact-signoff { margin-top: 85px; }.footer-inner { padding-block: 24px; flex-wrap: wrap; }.footer-inner p { order: 3; width: 100%; }.footer-right { margin-left: auto; gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .orbit-two { animation: none; } *,*::before,*::after { transition-duration: .01ms !important; } }
+
+/* Readable foregrounds on the light portfolio and scratchpad surfaces. */
+.about .section-key,.about .dark-eyebrow,.about-note p { color:#43574b; }
+.browser-content b span { color:#347047; }
+.toolkit h2 em,.skill-name small { color:#294b32; }
+.guestbook h2 em,.guestbook-info > p:not(.eyebrow) { color:#43574b; }
+.guestbook .text-link { color:#294b32; border-bottom-color:#476a4c; }
+.board-header > span,.message-header time,.empty-messages p,.char-count,.comment-form label span,.comment-form input::placeholder,.comment-form textarea::placeholder { color:#43574b; }
