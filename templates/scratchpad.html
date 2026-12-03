@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My scratchpad — {{ site_name }}{% endblock %}
+{% block content %}
+<section class="guestbook section-pad" id="guestbook" aria-labelledby="guestbook-heading">
+<div class="shell guestbook-layout">
+<div class="guestbook-info"><p class="eyebrow">MINI PROJECT B / WEB APP WITH DATABASE</p><h1 id="guestbook-heading">My <em>scratchpad.</em></h1><p>Messages are public. Sign in to post. Do not include sensitive information.</p><a class="text-link" href="{{ url_for('home') }}">Return to portfolio ↗</a></div>
+<div class="guestbook-panel"><div class="panel-head"><span>MY SCRATCHPAD</span><span class="panel-live"><span></span> DATABASE CONNECTED</span></div>
+{% with flashes = get_flashed_messages(with_categories=true) %}{% for category, message in flashes %}<p role="status" class="flash flash-{{ category }}">{{ message }}</p>{% endfor %}{% endwith %}
+{% if current_user %}
+<form class="comment-form" action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><p>Signed in as <strong>{{ current_user.username }}</strong></p><button type="submit" class="button button-dark">Log out</button></form>
+<form class="comment-form" action="{{ url_for('add_comment') }}" method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<div class="honey-field" aria-hidden="true"><label for="website">Do not fill this out</label><input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></div>
+<label for="visitor-message">YOUR MESSAGE <span>(2–500 CHARACTERS)</span></label><textarea id="visitor-message" name="message" minlength="2" maxlength="500" rows="4" required placeholder="Enter a comment"></textarea>
+<div class="form-footer"><span class="char-count" id="char-count">0 / 500</span><button type="submit" class="button button-dark">Post comment ↗</button></div>
+</form>
+{% else %}
+<div class="message-board"><p>Log in to post a comment.</p><a class="button button-dark" href="{{ url_for('login') }}">Log in ↗</a></div>
+{% endif %}
+<div class="message-board"><div class="board-header"><h2>Recent comments</h2><span>{{ comments|length }} SHOWN</span></div>
+{% if comments %}<ul class="messages">{% for comment in comments %}
+<li class="message"><span class="avatar" aria-hidden="true">{{ comment.author[:1]|upper }}</span><div class="message-copy"><div class="message-header"><strong>{{ comment.author }}</strong><time datetime="{{ comment.created_at.isoformat() }}">{{ comment.created_at.strftime('%d %b %Y %H:%M') }} UTC</time></div>{% if comment.user_id is none %}<small>Legacy Part A comment (unverified author)</small>{% endif %}<p>{{ comment.body }}</p></div></li>
+{% endfor %}</ul>{% else %}<p>No comments yet.</p>{% endif %}</div>
+</div></div></section>
+{% endblock %}
