@@ -1,4 +1,4 @@
-"""Lam's Flask portfolio and SQLite-backed guestbook (Mini Project A)."""
+"""Lam's Flask portfolio and SQLite-backed scratchpad (Mini Project B)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,10 @@ import secrets
 from datetime import datetime, timezone
 from pathlib import Path
 
-from flask import Flask, flash, redirect, render_template, request, session, url_for
+import click
+from sqlalchemy import inspect, text
+from werkzeug.security import generate_password_hash, check_password_hash
+from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
 from flask_sqlalchemy import SQLAlchemy
 
 
@@ -33,10 +36,19 @@ app.config.update(
 db = SQLAlchemy(app)
 
 
+class User(db.Model):
+    """A coursework account with a password hash, never a plaintext password."""
+    __tablename__ = "users"
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(40), unique=True, nullable=False)
+    password_hash = db.Column(db.String(255), nullable=False)
+
+
 class Comment(db.Model):
     """One visitor's public message on the portfolio's guestbook."""
 
     id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=True)
     author = db.Column(db.String(40), nullable=False)
     body = db.Column(db.String(500), nullable=False)
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
@@ -57,42 +69,79 @@ def inject_site_settings():
         "linkedin_url": os.environ.get("PORTFOLIO_LINKEDIN", "").strip(),
         "contact_email": os.environ.get("PORTFOLIO_EMAIL", "").strip(),
         "current_year": datetime.now(timezone.utc).year,
+        "current_user": getattr(g, "user", None),
+        "csrf_token": csrf_token(),
     }
+
+
+@app.before_request
+def load_user():
+    user_id = session.get("user_id")
+    g.user = db.session.get(User, user_id) if isinstance(user_id, int) else None
+    if user_id is not None and g.user is None:
+        session.clear()
+
+
+def valid_csrf():
+    expected = session.get("csrf_token")
+    provided = request.form.get("csrf_token", "")
+    return isinstance(expected, str) and hmac.compare_digest(expected.encode(), provided.encode())
 
 
 @app.get("/")
 def home():
-    comments = Comment.query.order_by(Comment.created_at.desc(), Comment.id.desc()).limit(8).all()
-    return render_template("index.html", comments=comments, csrf_token=csrf_token())
+    return render_template("index.html")
+
+
+@app.get("/scratchpad")
+def scratchpad():
+    comments = Comment.query.order_by(Comment.created_at.desc(), Comment.id.desc()).limit(100).all()
+    return render_template("scratchpad.html", comments=comments)
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        if not valid_csrf():
+            abort(400)
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+        user = User.query.filter_by(username=username).first() if 1 <= len(username) <= 40 else None
+        if user is not None and len(password) <= 256 and check_password_hash(user.password_hash, password):
+            session.clear()
+            session["user_id"] = user.id
+            return redirect(url_for("scratchpad"))
+        flash("Incorrect username or password.", "error")
+        return render_template("login.html"), 401
+    return render_template("login.html")
+
+
+@app.post("/logout")
+def logout():
+    if not valid_csrf():
+        abort(400)
+    session.clear()
+    return redirect(url_for("scratchpad"))
 
 
 @app.post("/comments")
 def add_comment():
-    expected = session.get("csrf_token")
-    provided = request.form.get("csrf_token", "")
-    if not expected or not hmac.compare_digest(expected, provided):
-        flash("Your session expired. Please refresh the page and try again.", "error")
-        return redirect(url_for("home", _anchor="guestbook"))
-
-    # Hidden honeypot: genuine visitors leave this field empty.
+    # Authorisation is checked on the server, even for a crafted request.
+    if g.user is None:
+        abort(403)
+    if not valid_csrf():
+        abort(400)
     if request.form.get("website", ""):
-        return redirect(url_for("home", _anchor="guestbook"))
-
-    author = (request.form.get("name") or "").strip() or "Guest"
+        return redirect(url_for("scratchpad"))
     message = (request.form.get("message") or "").strip()
-
-    if not 1 <= len(author) <= 40:
-        flash("Please use a name of 40 characters or fewer.", "error")
-    elif not 2 <= len(message) <= 500:
+    if not 2 <= len(message) <= 500:
         flash("Please write a message between 2 and 500 characters.", "error")
     else:
-        db.session.add(Comment(author=author, body=message))
+        db.session.add(Comment(user_id=g.user.id, author=g.user.username, body=message))
         db.session.commit()
         flash("Your message has been added. Thank you!", "success")
-        # Rotate the token after a successful submission.
         session.pop("csrf_token", None)
-
-    return redirect(url_for("home", _anchor="guestbook"))
+    return redirect(url_for("scratchpad"))
 
 
 @app.errorhandler(404)
@@ -103,7 +152,7 @@ def not_found(_error):
 @app.errorhandler(413)
 def too_large(_error):
     flash("That submission is too large. Please shorten your message.", "error")
-    return redirect(url_for("home", _anchor="guestbook"))
+    return redirect(url_for("scratchpad"))
 
 
 @app.after_request
@@ -115,6 +164,8 @@ def secure_headers(response):
         "default-src 'self'; img-src 'self' data:; style-src 'self'; "
         "script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
     )
+    if request.endpoint in {"login", "scratchpad", "logout", "add_comment", "home"}:
+        response.headers["Cache-Control"] = "no-store"
     return response
 
 
@@ -122,8 +173,27 @@ def secure_headers(response):
 def init_db():
     """Create the database tables (run once locally or on PythonAnywhere)."""
 
+    # Additive migration: keep every existing Part A comment.
     db.create_all()
+    if "user_id" not in {column["name"] for column in inspect(db.engine).get_columns("comment")}:
+        with db.engine.begin() as connection:
+            connection.execute(text("ALTER TABLE comment ADD COLUMN user_id INTEGER REFERENCES users(id)"))
     print(f"Database ready: {database_path}")
+
+
+@app.cli.command("create-user")
+@click.argument("username")
+@click.password_option()
+def create_user(username, password):
+    """Create a user interactively; password is not stored in shell history."""
+    username = username.strip()
+    if not 1 <= len(username) <= 40 or not 8 <= len(password) <= 256:
+        raise click.ClickException("Username: 1–40 characters; password: 8–256 characters.")
+    if User.query.filter_by(username=username).first() is not None:
+        raise click.ClickException("User already exists; no changes made.")
+    db.session.add(User(username=username, password_hash=generate_password_hash(password)))
+    db.session.commit()
+    click.echo(f"Created user: {username}")
 
 
 if __name__ == "__main__":
