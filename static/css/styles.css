@@ -164,3 +164,8 @@ h1,h2,h3,p { margin-top: 0; }
 .guestbook h2 em,.guestbook-info > p:not(.eyebrow) { color:#43574b; }
 .guestbook .text-link { color:#294b32; border-bottom-color:#476a4c; }
 .board-header > span,.message-header time,.empty-messages p,.char-count,.comment-form label span,.comment-form input::placeholder,.comment-form textarea::placeholder { color:#43574b; }
+
+/* Final live axe contrast findings: mock browser label and light-surface toolkit eyebrow. */
+.fake-button { color:#142723; }
+.toolkit .dark-eyebrow { color:#294b32; }
+.guestbook .dark-eyebrow { color:#43574b; }
