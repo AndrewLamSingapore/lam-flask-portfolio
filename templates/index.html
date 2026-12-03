@@ -67,7 +67,7 @@
           <div class="browser-art" aria-hidden="true"><div class="browser-toolbar"><span></span><span></span><span></span><i></i></div><div class="browser-content"><b>HELLO, WORLD<span>.</span></b><div class="fake-line wide"></div><div class="fake-line short"></div><div class="fake-button">FLASK + SQLITE ↗</div></div></div>
           <span class="browser-shape" aria-hidden="true">{ }</span>
         </div>
-        <div class="project-description"><div><div class="project-tags"><span>PYTHON</span><span>FLASK</span><span>SQLITE</span></div><h3>This Portfolio <span class="project-arrow" aria-hidden="true">↗</span></h3><p>A practical web development project: templated pages, responsive design, and a guestbook powered by a real database.</p></div><span class="project-state">MINI PROJECT A · LIVE CODE</span></div>
+        <div class="project-description"><div><div class="project-tags"><span>PYTHON</span><span>FLASK</span><span>SQLITE</span></div><h3>This Portfolio <span class="project-arrow" aria-hidden="true">↗</span></h3><p>A practical web development project: templated pages, responsive design, and a guestbook powered by a real database.</p></div><span class="project-state">MINI PROJECT B · COURSEWORK</span></div>
       </article>
     </div>
   </div>
@@ -87,35 +87,7 @@
 </section>
 
 <section class="guestbook section-pad" id="guestbook" aria-labelledby="guestbook-heading">
-  <div class="shell guestbook-layout">
-    <div class="guestbook-info"><p class="eyebrow">/ 04 — AN OPEN CONVERSATION</p><h2 id="guestbook-heading">Leave a<br><em>little note.</em></h2><p>What are you working on? Got a question or idea? Add a message to the guestbook below — it will be saved using Flask and SQLite.</p><div class="guestbook-ornament" aria-hidden="true">✳</div></div>
-    <div class="guestbook-panel">
-      <div class="panel-head"><span>THE GUESTBOOK</span><span class="panel-live"><span></span> DATABASE CONNECTED</span></div>
-      {% with flashes = get_flashed_messages(with_categories=true) %}
-        {% for category, message in flashes %}<p role="status" class="flash flash-{{ category }}">{{ message }}</p>{% endfor %}
-      {% endwith %}
-      <form class="comment-form" action="{{ url_for('add_comment') }}" method="post">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <div class="honey-field" aria-hidden="true"><label for="website">Do not fill this out</label><input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></div>
-        <label for="visitor-name">YOUR NAME <span>(OPTIONAL)</span></label>
-        <input type="text" id="visitor-name" name="name" maxlength="40" placeholder="How should I call you?" autocomplete="name">
-        <label for="visitor-message">YOUR MESSAGE <span>(2–500 CHARACTERS)</span></label>
-        <textarea id="visitor-message" name="message" minlength="2" maxlength="500" rows="4" required placeholder="Share a thought, question, or hello..."></textarea>
-        <div class="form-footer"><span class="char-count" id="char-count">0 / 500</span><button type="submit" class="button button-dark">Post message <span aria-hidden="true">↗</span></button></div>
-      </form>
-      <div class="message-board"><div class="board-header"><h3>Recent messages</h3><span>{{ comments|length }} SHOWN</span></div>
-        {% if comments %}
-          <ul class="messages">
-            {% for comment in comments %}
-              <li class="message"><span class="avatar" aria-hidden="true">{{ comment.author[:1]|upper }}</span><div class="message-copy"><div class="message-header"><strong>{{ comment.author }}</strong><time datetime="{{ comment.created_at.isoformat() }}">{{ comment.created_at.strftime('%d %b %Y') }}</time></div><p>{{ comment.body }}</p></div></li>
-            {% endfor %}
-          </ul>
-        {% else %}
-          <div class="empty-messages"><span aria-hidden="true">✳</span><p>A blank page, full of possibility.<br>Be the first to leave a note.</p></div>
-        {% endif %}
-      </div>
-    </div>
-  </div>
+  <div class="shell guestbook-layout"><div class="guestbook-info"><p class="eyebrow">/ 04 — MINI PROJECT B</p><h2 id="guestbook-heading">The <em>scratchpad.</em></h2><p>Read public messages on a separate page. Only authenticated coursework users can post.</p></div><div class="guestbook-panel"><div class="panel-head"><span>THE SCRATCHPAD</span><span class="panel-live"><span></span> DATABASE CONNECTED</span></div><div class="message-board"><p>Flask sessions, hashed passwords and SQLite persistence.</p><a class="button button-dark" href="{{ url_for('scratchpad') }}">Open scratchpad ↗</a></div></div></div>
 </section>
 
 <section class="contact" id="contact" aria-labelledby="contact-heading">
@@ -123,7 +95,7 @@
     <div class="contact-actions">
       {% if contact_email %}<a class="button button-lime" href="mailto:{{ contact_email }}">Send an email ↗</a>{% endif %}
       {% if linkedin_url %}<a class="button button-outline" href="{{ linkedin_url }}" target="_blank" rel="noopener noreferrer">Find me on LinkedIn ↗</a>{% endif %}
-      {% if not contact_email and not linkedin_url %}<a class="button button-lime" href="#guestbook">Say hello in the guestbook ↗</a>{% endif %}
+      {% if not contact_email and not linkedin_url %}<a class="button button-lime" href="{{ url_for('scratchpad') }}">Say hello in the scratchpad ↗</a>{% endif %}
     </div>
     <div class="contact-signoff"><span>STAY CURIOUS.</span><span>KEEP BUILDING. ↗</span></div>
   </div>

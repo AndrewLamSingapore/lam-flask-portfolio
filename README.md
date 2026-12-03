@@ -1,10 +1,10 @@
-# Lam's Flask Portfolio — Flask and SQLite Coursework
+# Lam's Flask Portfolio — Mini Project B: Web App with Database
 
 [**Open the published Flask demo**](https://lamportfolio.pythonanywhere.com/) · [**Inspect the source**](https://github.com/AndrewLamSingapore/lam-flask-portfolio)
 
 This coursework repository links to a PythonAnywhere deployment with a SQLite-backed guestbook. Check the external site's availability before sharing it as a live demonstration. Never include private contact information or sensitive details in public guestbook messages.
 
-A responsive, single-page portfolio with a **working guestbook** backed by **SQLite**. Built for the class assignment *Portfolio Website and Simple Web App in Python using Flask*.
+A responsive public portfolio introduction and separate authenticated scratchpad backed by **SQLite**. Built for the class assignment *Portfolio Website and Simple Web App in Python using Flask*.
 
 ![Project overview](docs/project-preview.svg)
 
@@ -13,7 +13,7 @@ A responsive, single-page portfolio with a **working guestbook** backed by **SQL
 
 **Flask and SQLite coursework — template rendering, validated public guestbook and deployment exercises.**
 
-**Decision/data flow:** Browser request → Flask route → input validation and CSRF/honeypot → SQLite comment persistence → escaped template response.
+**Decision/data flow:** Browser request → hashed-password authentication → session and user lookup → server-side authorisation → CSRF and input validation → SQLite comment persistence → escaped template response.
 
 **Inspect the implementation:** [Flask app](flask_app.py), [template](templates/index.html), [tests](tests/test_app.py), [container guide](DOCKER.md), [deployment](PYTHONANYWHERE.md).
 
@@ -26,12 +26,16 @@ A responsive, single-page portfolio with a **working guestbook** backed by **SQL
 This repository remains an independent Flask and SQLite coursework demonstration, not the canonical professional portfolio. Explore the [current professional portfolio](https://authority-engine-app.vercel.app/), [GitHub project directory and release register](https://github.com/AndrewLamSingapore/AndrewLamSingapore#portfolio-release-update--2-december-2026), or [LinkedIn profile](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/). No new Flask deployment or live guestbook validation is claimed.
 <!-- /portfolio-public-update-20261202 -->
 
+## Mini Project B
+
+[**Part B upgrade and PythonAnywhere submission guide**](MINI_PROJECT_B.md) — login/logout, hashed user passwords, server-side authorisation, separate scratchpad, and an interactive user-creation command. Existing Part A comments are preserved through an additive database upgrade. Run the upgrade and create the assigned test account on the host before submitting. The original Part A deployment instructions are retained as historical setup context; follow the Part B guide for updates.
+
 ## What you get
 
 - Home, About, Selected Work, Toolkit, Guestbook, and Contact sections.
 - Editable portfolio name and optional LinkedIn/email links.
 - Responsive design, keyboard-friendly navigation, and a mobile menu.
-- Public comment form that saves messages using Flask-SQLAlchemy and SQLite.
+- Authenticated scratchpad comment form that saves messages using Flask-SQLAlchemy and SQLite.
 - Input validation, CSRF protection, a bot honeypot, HTML escaping, and security headers.
 - Git configuration, automatic tests, and step-by-step PythonAnywhere deployment.
 
@@ -77,7 +81,7 @@ python -m flask --app flask_app init-db
 python -m flask --app flask_app run
 ```
 
-Open **http://127.0.0.1:5000**. Visit the Guestbook section and post a message. The app creates the file `instance/comments.db` to save messages.
+Open **http://127.0.0.1:5000**. Run `python -m flask --app flask_app create-user learner` in another console, choose a private test password, then sign in at `/login` and post a message at `/scratchpad`. The app creates the file `instance/comments.db` to save messages.
 
 For local testing only, you may use `python flask_app.py`. PythonAnywhere does **not** use `app.run()` to serve your site; it uses its own WSGI entry point.
 
@@ -87,7 +91,7 @@ For local testing only, you may use `python flask_app.py`. PythonAnywhere does *
 python -m pytest -q
 ```
 
-Tests verify that the portfolio renders, comments persist, validation works, HTML is escaped, CSRF prevents unauthorised posts, and essential security headers are set.
+Tests cover authentication, logout, server-side authorisation, CSRF, validation, escaping, persistence, account creation and preservation of Part A data. The database used by tests is disposable.
 
 ## Run the same app in Docker
 
