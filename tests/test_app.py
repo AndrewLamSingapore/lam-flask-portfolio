@@ -159,3 +159,17 @@ def test_upgrade_preserves_part_a_comments(tmp_path):
     with sqlite3.connect(path) as conn:
         assert conn.execute("SELECT author,body,user_id FROM comment").fetchall()==[("Legacy","Keep this",None)]
         assert conn.execute("SELECT COUNT(*) FROM users").fetchone()==(0,)
+
+
+def test_database_lab_isolated_transactions(client):
+    for scenario, outcome, final in [("commit", "Transaction committed", 2), ("rollback", "Transaction rolled back", 1), ("constraint", "Duplicate key rejected", 1)]:
+        response = client.get("/database-lab", query_string={"scenario": scenario})
+        assert response.status_code == 200
+        assert response.headers["Cache-Control"] == "no-store"
+        page = response.get_data(as_text=True)
+        assert outcome in page and f"After: {final} record(s)" in page
+        assert count() == 0
+    assert client.get("/database-lab?scenario=unknown").status_code == 400
+    assert client.get("/database-lab?scenario=commit&scenario=rollback").status_code == 400
+    assert client.post("/database-lab").status_code == 405
+    assert client.post("/comments", data={"message": "anonymous"}).status_code == 403
