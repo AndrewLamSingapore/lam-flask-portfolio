@@ -9,6 +9,10 @@ A responsive public portfolio introduction and separate authenticated scratchpad
 ![Project overview](docs/project-preview.svg)
 
 <!-- portfolio-public-update-20261202 -->
+## Independent SQLite learning extension
+
+The proposed `/database-lab` route demonstrates real commit, rollback and primary-key constraint behaviour in a fresh in-memory database. It accepts only fixed fictional scenarios, not arbitrary SQL, and never writes to the coursework guestbook. No account or external AI service is required for the lab. Run the existing local Flask setup, open `http://127.0.0.1:5000/database-lab`, and run `python -m pytest -q`. This extension is separate from the submitted coursework milestone and has not been deployed to PythonAnywhere.
+
 ## Public verification pathway
 
 [Portfolio public Trust Centre](https://authority-engine-app.vercel.app/about#trust) · [Dated public browser audit history](https://github.com/AndrewLamSingapore/authority-engine/actions/workflows/live-public-browser-evidence.yml) · [Ecosystem evidence profile](https://github.com/AndrewLamSingapore).
