@@ -2,6 +2,7 @@
 # Only the runtime files below are sent to the Docker build.
 **
 !flask_app.py
+!sqlite_lab.py
 !requirements.txt
 !requirements-container.txt
 !docker-entrypoint.sh
