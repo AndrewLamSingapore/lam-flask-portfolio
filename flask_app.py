@@ -13,6 +13,7 @@ from sqlalchemy import inspect, text
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
 from flask_sqlalchemy import SQLAlchemy
+from sqlite_lab import SCENARIOS, run_lab
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -93,6 +94,16 @@ def home():
     return render_template("index.html")
 
 
+@app.get("/database-lab")
+def database_lab():
+    if len(request.query_string) > 100 or set(request.args) - {"scenario"} or len(request.args.getlist("scenario")) > 1:
+        abort(400)
+    scenario = request.args.get("scenario", "commit")
+    if scenario not in SCENARIOS:
+        abort(400)
+    return render_template("database_lab.html", scenario=scenario, scenarios=SCENARIOS, result=run_lab(scenario))
+
+
 @app.get("/scratchpad")
 def scratchpad():
     comments = Comment.query.order_by(Comment.created_at.desc(), Comment.id.desc()).limit(100).all()
@@ -164,7 +175,7 @@ def secure_headers(response):
         "default-src 'self'; img-src 'self' data:; style-src 'self'; "
         "script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
     )
-    if request.endpoint in {"login", "scratchpad", "logout", "add_comment", "home"}:
+    if request.endpoint in {"login", "scratchpad", "logout", "add_comment", "home", "database_lab"}:
         response.headers["Cache-Control"] = "no-store"
     return response
 
