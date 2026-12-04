@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}SQLite transaction lab — {{ site_name }}{% endblock %}
+{% block content %}
+<section class="toolkit section-pad" aria-labelledby="lab-heading">
+  <div class="shell">
+    <p class="eyebrow dark-eyebrow">INDEPENDENT LEARNING EXTENSION · FICTIONAL DATA</p>
+    <h1 id="lab-heading">Try a real database transaction.</h1>
+    <p>Choose a bounded scenario. Flask creates a fresh in-memory SQLite database and performs the actual transaction. No login, model, external API, guestbook access or persistent visitor data is required for this exercise.</p>
+    <form method="get" action="{{ url_for('database_lab') }}">
+      <fieldset><legend>Choose a transaction</legend>
+        {% for key, label in scenarios.items() %}
+        <p><label><input type="radio" name="scenario" value="{{ key }}"{% if key == scenario %} checked{% endif %}> {{ label }}</label></p>
+        {% endfor %}
+      </fieldset>
+      <button type="submit" class="button button-lime">Run SQLite experiment</button>
+    </form>
+    <section aria-labelledby="result-heading">
+      <h2 id="result-heading">{{ result.outcome }}</h2>
+      <p>Before: {{ result.initial }} record(s) · After: {{ result.final }} record(s)</p>
+      <table><caption>Actual query output from this disposable database</caption><thead><tr><th scope="col">ID</th><th scope="col">Record</th></tr></thead><tbody>
+        {% for id, label in result.rows %}<tr><td>{{ id }}</td><td>{{ label }}</td></tr>{% endfor %}
+      </tbody></table>
+      <p>The temporary database closes after this request. Reloading starts with the same fictional seed. No data is written to the coursework guestbook; its login and authorization rules remain unchanged.</p>
+      <p><a class="text-link" href="{{ url_for('scratchpad') }}">View the separate authenticated scratchpad</a></p>
+    </section>
+  </div>
+</section>
+{% endblock %}
