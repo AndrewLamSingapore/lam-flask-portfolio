@@ -20,7 +20,7 @@ RUN groupadd --system app && \
     mkdir -p /app/instance && \
     chown app:app /app/instance
 
-COPY flask_app.py docker-entrypoint.sh ./
+COPY flask_app.py sqlite_lab.py docker-entrypoint.sh ./
 COPY templates/ ./templates/
 COPY static/ ./static/
 
