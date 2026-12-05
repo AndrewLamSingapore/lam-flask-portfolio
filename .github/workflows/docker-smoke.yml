@@ -18,11 +18,21 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Run isolated Part B regression tests
+      - name: Acquire and record platform-specific dependency wheels
+        run: |
+          python3 -m venv /tmp/lam-acquire-venv
+          mkdir /tmp/lam-wheelhouse
+          /tmp/lam-acquire-venv/bin/python -m pip download --only-binary=:all: --dest /tmp/lam-wheelhouse -r requirements-dev.txt
+          python3 scripts/offline_wheelhouse.py record --directory /tmp/lam-wheelhouse --manifest /tmp/lam-wheelhouse.json
+          python3 scripts/offline_wheelhouse.py verify --directory /tmp/lam-wheelhouse --manifest /tmp/lam-wheelhouse.json
+
+      - name: Install exclusively from local wheels and run isolated recovery tests
         run: |
           python3 -m venv /tmp/lam-test-venv
-          /tmp/lam-test-venv/bin/python -m pip install -r requirements-dev.txt
+          /tmp/lam-test-venv/bin/python -m pip --disable-pip-version-check install --no-index --no-deps /tmp/lam-wheelhouse/*.whl
+          /tmp/lam-test-venv/bin/python -m pip check
           /tmp/lam-test-venv/bin/python -m pytest -q
+          python3 scripts/sqlite_recovery_lab.py
 
       - name: Generate test-only session secret
         run: |
