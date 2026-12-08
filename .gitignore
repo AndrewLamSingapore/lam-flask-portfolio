@@ -12,3 +12,11 @@ instance/
 .coverage
 .idea/
 .vscode/
+
+# Local recovery dependencies and receipts
+wheelhouse/
+wheelhouse.json
+.venv-recovery/
+*.whl
+*.db-wal
+*.db-shm

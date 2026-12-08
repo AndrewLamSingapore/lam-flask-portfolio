@@ -11,6 +11,10 @@ A responsive public portfolio introduction and separate authenticated scratchpad
 ![Project overview](docs/project-preview.svg)
 
 <!-- portfolio-public-update-20261202 -->
+## Independent SQLite learning extension
+
+The proposed `/database-lab` route demonstrates real commit, rollback and primary-key constraint behaviour in a fresh in-memory database. It accepts only fixed fictional scenarios, not arbitrary SQL, and never writes to the coursework guestbook. No account or external AI service is required for the lab. Run the existing local Flask setup, open `http://127.0.0.1:5000/database-lab`, and run `python -m pytest -q`. This extension is separate from the submitted coursework milestone and has not been deployed to PythonAnywhere.
+
 ## Public verification pathway
 
 [Portfolio public Trust Centre](https://authority-engine-app.vercel.app/about#trust) · [Dated public browser audit history](https://github.com/AndrewLamSingapore/authority-engine/actions/workflows/live-public-browser-evidence.yml) · [Ecosystem evidence profile](https://github.com/AndrewLamSingapore).
@@ -189,3 +193,25 @@ Flask and SQLite coursework supporting the applied cloud learning journey. This 
 
 Authority Engine's updated cinematic journey has merged and its Maxwell V2 revision was confirmed READY. Genesis V1–V7 remains a source candidate with a hosting gate; deployment and independent acceptance remain separate. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
 <!-- /portfolio-cinematic-alignment-20261202 -->
+
+## Independent installation and database recovery / 独立安装与恢复
+
+This source candidate adds a platform-specific wheelhouse acquisition and integrity inventory. Acquire reviewed binary wheels for the destination Python/OS/architecture while network access is available. Keep the wheelhouse and trusted manifest on a separate private backup medium. On a clean Python environment, verify the manifest before installing explicit local wheel paths with no index or dependency downloads.
+
+```sh
+python -m pip download --only-binary=:all: --dest wheelhouse -r requirements-dev.txt
+python scripts/offline_wheelhouse.py record --directory wheelhouse --manifest wheelhouse.json
+python scripts/offline_wheelhouse.py verify --directory wheelhouse --manifest wheelhouse.json
+python -m venv .venv-recovery
+# Activate the new virtual environment first (Windows or Linux).
+python -m pip --disable-pip-version-check install --no-index --no-deps wheelhouse/*.whl
+python -m pip check
+python -m pytest -q
+python scripts/sqlite_recovery_lab.py
+```
+
+The wildcard command is for Bash; in PowerShell use `$wheels = (Get-ChildItem wheelhouse -Filter *.whl).FullName` followed by `python -m pip --disable-pip-version-check install --no-index --no-deps $wheels`. Keep wheelhouse directories outside Git. A manifest records the actual acquired bytes, not a universal reproducible version lock or publisher signature. Different operating systems and Python versions require separate acquisition. Network-disabled machine testing remains separate; CI installs only explicitly listed local wheels, but does not disable the machine network. The existing Docker build still needs its base image and dependencies during acquisition.
+
+The SQLite exercise uses the standard-library online backup API with fictional records, including committed WAL content. A separate disposable application-schema fixture is restored and read through the original Flask scratchpad route. A corrupt backup or existing destination is rejected. This is not a utility for exporting the live coursework database. Do not run these exercises against PythonAnywhere's database, publish account hashes or copy private guestbook records into Git. The original Part B submission, deployed data and account settings are unchanged.
+
+中文：先获取并校验适用于目标平台的依赖包，再从本地安装。数据库恢复仅使用虚构测试记录，不访问已提交作业的线上数据库。
