@@ -215,3 +215,8 @@ The wildcard command is for Bash; in PowerShell use `$wheels = (Get-ChildItem wh
 The SQLite exercise uses the standard-library online backup API with fictional records, including committed WAL content. A separate disposable application-schema fixture is restored and read through the original Flask scratchpad route. A corrupt backup or existing destination is rejected. This is not a utility for exporting the live coursework database. Do not run these exercises against PythonAnywhere's database, publish account hashes or copy private guestbook records into Git. The original Part B submission, deployed data and account settings are unchanged.
 
 中文：先获取并校验适用于目标平台的依赖包，再从本地安装。数据库恢复仅使用虚构测试记录，不访问已提交作业的线上数据库。
+
+
+## Technical interview and independent reproduction
+
+[Technical assessment, reproduction exercise and reviewer criteria](TECHNICAL_ASSESSMENT.md). Independent execution and interview results are not yet certified.
