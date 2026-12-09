@@ -41,6 +41,32 @@ jobs:
       - name: Build and start
         run: docker compose up --build --detach
 
+      - name: Verify effective local container isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          cid="$(docker compose ps -q portfolio)"
+          test -n "$cid"
+          docker inspect "$cid" | python3 -c '
+          import json, sys
+          c = json.load(sys.stdin)[0]
+          h = c["HostConfig"]
+          assert h["ReadonlyRootfs"] and not h["Privileged"]
+          assert "ALL" in h["CapDrop"]
+          assert any(s in ("no-new-privileges", "no-new-privileges:true") for s in h["SecurityOpt"])
+          assert all(p["HostIp"] == "127.0.0.1" for ports in h["PortBindings"].values() for p in ports)
+          mounts = c["Mounts"]
+          assert len(mounts) == 1 and mounts[0]["Type"] == "volume" and mounts[0]["Destination"] == "/app/instance"
+          '
+          docker compose exec -T portfolio python -c '
+          import os
+          assert os.getuid() != 0
+          with open("/proc/self/status") as f:
+              status = dict(line.rstrip().split(":", 1) for line in f if ":" in line)
+          assert int(status["CapEff"].strip(), 16) == 0
+          assert status["NoNewPrivs"].strip() == "1"
+          '
+
       - name: Check the homepage and write a test message
         shell: bash
         run: |
