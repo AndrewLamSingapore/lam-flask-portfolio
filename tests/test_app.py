@@ -173,3 +173,12 @@ def test_database_lab_isolated_transactions(client):
     assert client.get("/database-lab?scenario=commit&scenario=rollback").status_code == 400
     assert client.post("/database-lab").status_code == 405
     assert client.post("/comments", data={"message": "anonymous"}).status_code == 403
+
+
+def test_public_discovery_excludes_guestbook_and_login(client):
+    assert 'https://lamportfolio.pythonanywhere.com/' in client.get('/sitemap.xml').get_data(as_text=True)
+    assert 'scratchpad' not in client.get('/sitemap.xml').get_data(as_text=True)
+    assert 'Sitemap: https://lamportfolio.pythonanywhere.com/sitemap.xml' in client.get('/robots.txt').get_data(as_text=True)
+    assert 'rel="canonical"' in client.get('/').get_data(as_text=True)
+    for route in ('/scratchpad', '/login'):
+        assert 'noindex,follow' in client.get(route).get_data(as_text=True)

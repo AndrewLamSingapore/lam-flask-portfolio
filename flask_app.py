@@ -89,6 +89,16 @@ def valid_csrf():
     return isinstance(expected, str) and hmac.compare_digest(expected.encode(), provided.encode())
 
 
+@app.get("/robots.txt")
+def public_robots():
+    return "User-agent: *\nAllow: /\nSitemap: https://lamportfolio.pythonanywhere.com/sitemap.xml\n", 200, {"Content-Type": "text/plain; charset=utf-8"}
+
+
+@app.get("/sitemap.xml")
+def public_sitemap():
+    return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://lamportfolio.pythonanywhere.com/</loc></url></urlset>', 200, {"Content-Type": "application/xml; charset=utf-8"}
+
+
 @app.get("/")
 def home():
     return render_template("index.html")
