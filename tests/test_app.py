@@ -173,3 +173,24 @@ def test_database_lab_isolated_transactions(client):
     assert client.get("/database-lab?scenario=commit&scenario=rollback").status_code == 400
     assert client.post("/database-lab").status_code == 405
     assert client.post("/comments", data={"message": "anonymous"}).status_code == 403
+
+
+def test_public_discovery_excludes_guestbook(client):
+    import xml.etree.ElementTree as ET
+    origin = "https://lamportfolio.pythonanywhere.com"
+    robots = client.get("/robots.txt")
+    assert robots.status_code == 200
+    assert "Sitemap: " + origin + "/sitemap.xml" in robots.get_data(as_text=True)
+    sitemap = client.get("/sitemap.xml")
+    assert sitemap.status_code == 200
+    tree = ET.fromstring(sitemap.get_data(as_text=True))
+    assert {x.text for x in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")} == {origin + "/", origin + "/database-lab"}
+    guide = client.get("/llms.txt").get_data(as_text=True)
+    assert "no indexing or deployment acceptance" in guide
+    for path in ("/", "/database-lab?scenario=commit"):
+        page = client.get(path)
+        assert page.status_code == 200
+        assert 'rel="canonical" href="' + origin + path.split("?")[0] + '"' in page.get_data(as_text=True)
+        assert 'application/ld+json' in page.get_data(as_text=True)
+    for path in ("/login", "/scratchpad", "/does-not-exist"):
+        assert client.get(path).headers["X-Robots-Tag"] == "noindex, nofollow"

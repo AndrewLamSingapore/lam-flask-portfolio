@@ -94,6 +94,27 @@ def home():
     return render_template("index.html")
 
 
+# Only public educational pages are advertised to crawlers. Never include guestbook entries.
+PUBLIC_DISCOVERY_ORIGIN = "https://lamportfolio.pythonanywhere.com"
+PUBLIC_DISCOVERY_PATHS = ("/", "/database-lab")
+
+
+@app.get("/robots.txt")
+def robots():
+    return ("User-agent: *\nAllow: /\nSitemap: " + PUBLIC_DISCOVERY_ORIGIN + "/sitemap.xml\n", 200, {"Content-Type": "text/plain; charset=utf-8"})
+
+
+@app.get("/sitemap.xml")
+def sitemap():
+    urls = "".join(f"<url><loc>{PUBLIC_DISCOVERY_ORIGIN}{path}</loc></url>" for path in PUBLIC_DISCOVERY_PATHS)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>", 200, {"Content-Type": "application/xml; charset=utf-8"})
+
+
+@app.get("/llms.txt")
+def llms():
+    return ("# Lam's Flask coursework portfolio\n\nEducational Flask and SQLite demonstration; not the canonical professional portfolio or a production-scale backend.\n\n- [Public introduction](" + PUBLIC_DISCOVERY_ORIGIN + "/)\n- [Independent database learning lab](" + PUBLIC_DISCOVERY_ORIGIN + "/database-lab)\n- [Source and tests](https://github.com/AndrewLamSingapore/lam-flask-portfolio)\n- [Professional portfolio](https://authority-engine-app.vercel.app/)\n\nOptional public navigation only. Excludes guestbook and account records; no indexing or deployment acceptance is asserted.\n", 200, {"Content-Type": "text/plain; charset=utf-8"})
+
+
 @app.get("/database-lab")
 def database_lab():
     if len(request.query_string) > 100 or set(request.args) - {"scenario"} or len(request.args.getlist("scenario")) > 1:
@@ -177,6 +198,8 @@ def secure_headers(response):
     )
     if request.endpoint in {"login", "scratchpad", "logout", "add_comment", "home", "database_lab"}:
         response.headers["Cache-Control"] = "no-store"
+    if request.endpoint in {"login", "scratchpad", "logout", "add_comment"} or response.status_code >= 400:
+        response.headers["X-Robots-Tag"] = "noindex, nofollow"
     return response
 
 
