@@ -4,7 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1716">
-  <meta name="description" content="Lam's portfolio: exploring software, AI, aquatic intelligence, and Python Flask.">
+  {% if request.endpoint in ('home', 'database_lab') %}
+  {% set seo_title = "Lam's Flask Portfolio — Learning Project" if request.endpoint == 'home' else "SQLite Database Learning Lab | Lam" %}
+  {% set seo_description = "Educational Flask and SQLite portfolio coursework." if request.endpoint == 'home' else "Explore transaction, rollback and constraint behaviour using fictional examples in an independent SQLite lab." %}
+  {% set seo_url = 'https://lamportfolio.pythonanywhere.com' ~ url_for(request.endpoint) %}
+  <meta name="description" content="{{ seo_description }}">
+  <link rel="canonical" href="{{ seo_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ seo_title }}">
+  <meta property="og:description" content="{{ seo_description }}">
+  <meta property="og:url" content="{{ seo_url }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ seo_title }}">
+  <meta name="twitter:description" content="{{ seo_description }}">
+  <script type="application/ld+json">{{ {'@context':'https://schema.org','@type':('WebSite' if request.endpoint == 'home' else 'WebPage'),'name':seo_title,'url':seo_url,'description':seo_description} | tojson }}</script>
+  {% else %}
+  <meta name="robots" content="noindex, nofollow">
+  {% endif %}
   <title>{% block title %}{{ site_name }} — Code, Curiosity & Creative Thinking{% endblock %}</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
