@@ -9,6 +9,19 @@
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% if request.endpoint == 'home' %}
+  <link rel="canonical" href="https://lamportfolio.pythonanywhere.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lam's Flask Portfolio — Code and Curiosity">
+  <meta property="og:description" content="Independent Flask and SQLite coursework portfolio; not a production-scale backend.">
+  <meta property="og:url" content="https://lamportfolio.pythonanywhere.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Lam's Flask Portfolio — Code and Curiosity">
+  <meta name="twitter:description" content="Independent Flask and SQLite coursework portfolio.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Lam's Flask Portfolio","url":"https://lamportfolio.pythonanywhere.com/"}</script>
+  {% else %}
+  <meta name="robots" content="noindex,follow">
+  {% endif %}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
