@@ -2,6 +2,17 @@
 
 > 简体中文：[README.zh-CN.md](README.zh-CN.md)
 
+## First-time visitor
+
+This is a Flask and SQLite coursework demonstration of web development, authentication and database persistence. It is not Andrew Lam's canonical professional portfolio.
+
+[Open coursework demo](https://lamportfolio.pythonanywhere.com/) · [Read the assignment guide](MINI_PROJECT_B.md) · [Professional portfolio](https://authority-engine-app.vercel.app/)
+
+**What is established:** The submitted coursework and later learning extensions have separate deployment and grading status; never enter sensitive data into the public guestbook.
+
+[Browse the complete portfolio](https://github.com/AndrewLamSingapore#selected-projects).
+
+
 [**Open the published Flask demo**](https://lamportfolio.pythonanywhere.com/) · [**Inspect the source**](https://github.com/AndrewLamSingapore/lam-flask-portfolio)
 
 This coursework repository links to a PythonAnywhere deployment with a SQLite-backed guestbook. On 3 December 2026 the learner demonstrated the live PythonAnywhere scratchpad, authenticated posting and preserved Part A comment, and reported submitting the assignment. Grading remains pending. Never include private contact information or sensitive details in public guestbook messages.
