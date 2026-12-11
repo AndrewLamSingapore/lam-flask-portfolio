@@ -1,5 +1,18 @@
 # Lam 的 Flask 作品集 —— 迷你项目 B：带数据库的 Web 应用
 
+> English: [README.md](README.md)
+
+## 初次访问
+
+这是使用 Flask 和 SQLite 的课程作业演示，涵盖 Web 开发、身份认证与数据库持久化。它不是 Andrew Lam 的正式专业作品集。
+
+[打开课程演示](https://lamportfolio.pythonanywhere.com/) · [作业指南](MINI_PROJECT_B.md) · [专业作品集](https://authority-engine-app.vercel.app/)
+
+**当前边界：** 已提交的课程作业与后续学习扩展具有不同的部署及评分状态；请勿在公开留言簿中输入敏感信息。
+
+[浏览完整作品集](https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/README.zh-CN.md#精选项目)。
+
+
 [**打开已发布的 Flask 演示**](https://lamportfolio.pythonanywhere.com/) · [**查看源码**](https://github.com/AndrewLamSingapore/lam-flask-portfolio)
 
 本课程作业仓库链接到一个由 SQLite 支持的留言簿 PythonAnywhere 部署。2026 年 12 月 3 日，学习者演示了在线 PythonAnywhere 便签、认证发帖与保留的 Part A 评论，并报告已提交作业。评分仍待定。切勿在公开留言簿中放入私人联系信息或敏感细节。
