@@ -1,3 +1,5 @@
+[![Lam Flask Portfolio](docs/repository-banner.svg)](https://lamportfolio.pythonanywhere.com/)
+
 # Lam's Flask Portfolio — Mini Project B: Web App with Database
 
 > 简体中文：[README.zh-CN.md](README.zh-CN.md)
