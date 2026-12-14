@@ -1,7 +1,5 @@
 # Lam's Flask Portfolio — Mini Project B: Web App with Database
 
-**Build. Authenticate. Persist. Verify.**
-
 > 简体中文：[README.zh-CN.md](README.zh-CN.md)
 
 ## First-time visitor
@@ -15,18 +13,14 @@ This is a Flask and SQLite coursework demonstration of web development, authenti
 [Browse the complete portfolio](https://github.com/AndrewLamSingapore#selected-projects).
 
 
-[**Inspect the source**](https://github.com/AndrewLamSingapore/lam-flask-portfolio)
-
-This coursework repository links to a PythonAnywhere deployment with a SQLite-backed guestbook. On 3 December 2026 the learner demonstrated the live PythonAnywhere scratchpad, authenticated posting and preserved Part A comment, and reported submitting the assignment. Grading remains pending. Never include private contact information or sensitive details in public guestbook messages.
-
-A responsive public portfolio introduction and separate authenticated scratchpad backed by **SQLite**. Built for the class assignment *Portfolio Website and Simple Web App in Python using Flask*.
+Built for the class assignment *Portfolio Website and Simple Web App in Python using Flask*. See the dated coursework milestone below for deployment and submission evidence.
 
 ![Project overview](docs/project-preview.svg)
 
 <!-- portfolio-public-update-20261202 -->
 ## Independent SQLite learning extension
 
-The proposed `/database-lab` route demonstrates real commit, rollback and primary-key constraint behaviour in a fresh in-memory database. It accepts only fixed fictional scenarios, not arbitrary SQL, and never writes to the coursework guestbook. No account or external AI service is required for the lab. Run the existing local Flask setup, open `http://127.0.0.1:5000/database-lab`, and run `python -m pytest -q`. This extension is separate from the submitted coursework milestone and has not been deployed to PythonAnywhere.
+The `/database-lab` route demonstrates real commit, rollback and primary-key constraint behaviour in a fresh in-memory database. It accepts only fixed fictional scenarios, not arbitrary SQL, and never writes to the coursework guestbook. No account or external AI service is required for the lab. Run the existing local Flask setup, open `http://127.0.0.1:5000/database-lab`, and run `python -m pytest -q`. This extension is separate from the submitted coursework milestone and has not been deployed to PythonAnywhere.
 
 ## How it works — public engine and evidence
 
@@ -42,7 +36,7 @@ The proposed `/database-lab` route demonstrates real commit, rollback and primar
 
 ## Wider portfolio
 
-This repository remains an independent Flask and SQLite coursework demonstration, not the canonical professional portfolio. Explore the [current professional portfolio](https://authority-engine-app.vercel.app/), [GitHub project directory and release register](https://github.com/AndrewLamSingapore/AndrewLamSingapore#my-work-and-study-journey), or [LinkedIn profile](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/). The Part B deployment was demonstrated by the learner on 3 December 2026.
+[Professional portfolio](https://authority-engine-app.vercel.app/) · [GitHub project directory and release register](https://github.com/AndrewLamSingapore/AndrewLamSingapore#my-work-and-study-journey) · [LinkedIn profile](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/).
 <!-- /portfolio-public-update-20261202 -->
 
 ## Mini Project B
