@@ -1,5 +1,7 @@
 # Lam's Flask Portfolio — Mini Project B: Web App with Database
 
+**Build. Authenticate. Persist. Verify.**
+
 > 简体中文：[README.zh-CN.md](README.zh-CN.md)
 
 ## First-time visitor
