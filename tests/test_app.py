@@ -8,7 +8,8 @@ from pathlib import Path
 
 import pytest
 from werkzeug.security import generate_password_hash, check_password_hash
-from flask_app import Comment, User, app, db
+import flask_app
+from flask_app import Comment, LoginAttempt, User, app, db
 
 TEST_PASSWORD = "fixture-only-password"
 
@@ -68,6 +69,34 @@ def test_invalid_login(client):
     assert response.status_code == 401
     assert "Incorrect username or password" in response.get_data(as_text=True)
     assert client.post("/comments",data={"message":"forged"}).status_code == 403
+
+def test_login_budget_is_atomic_and_not_bypassed_by_forwarded_headers(client, monkeypatch):
+    monkeypatch.setattr(flask_app, "LOGIN_MAX_ATTEMPTS", 3)
+    monkeypatch.setattr(flask_app, "time", lambda: 120.0)
+
+    def attempt(c, username, password, address="192.0.2.1", forwarded="198.51.100.1"):
+        return c.post(
+            "/login",
+            data={"csrf_token": token(c, "/login"), "username": username, "password": password},
+            environ_overrides={"REMOTE_ADDR": address},
+            headers={"X-Forwarded-For": forwarded},
+        )
+
+    assert attempt(client, "learner", "wrong").status_code == 401
+    assert attempt(client, "unknown", "wrong").status_code == 401
+    assert attempt(client, "learner", "wrong").status_code == 401
+    with app.test_client() as fresh:
+        blocked = attempt(fresh, "learner", TEST_PASSWORD, forwarded="198.51.100.2")
+        assert blocked.status_code == 429
+        assert blocked.headers["Retry-After"] == "60"
+        assert attempt(fresh, "learner", TEST_PASSWORD, address="192.0.2.2").status_code == 302
+    monkeypatch.setattr(flask_app, "time", lambda: 180.0)
+    assert attempt(client, "learner", TEST_PASSWORD).status_code == 302
+    with app.app_context():
+        rows = LoginAttempt.query.all()
+        assert len(rows) == 1 and rows[0].window == 3 and rows[0].attempts == 1
+        assert len(rows[0].source) == 64 and "192.0.2.1" not in rows[0].source
+
 
 def test_login_requires_csrf(client):
     assert client.post("/login", data={"username":"learner","password":TEST_PASSWORD}).status_code == 400

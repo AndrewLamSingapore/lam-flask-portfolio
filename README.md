@@ -1,3 +1,5 @@
+[![Lam Flask Portfolio](docs/repository-banner.svg)](https://lamportfolio.pythonanywhere.com/)
+
 # Lam's Flask Portfolio — Mini Project B: Web App with Database
 
 > 简体中文：[README.zh-CN.md](README.zh-CN.md)
@@ -13,24 +15,14 @@ This is a Flask and SQLite coursework demonstration of web development, authenti
 [Browse the complete portfolio](https://github.com/AndrewLamSingapore#selected-projects).
 
 
-[**Open the published Flask demo**](https://lamportfolio.pythonanywhere.com/) · [**Inspect the source**](https://github.com/AndrewLamSingapore/lam-flask-portfolio)
-
-This coursework repository links to a PythonAnywhere deployment with a SQLite-backed guestbook. On 3 December 2026 the learner demonstrated the live PythonAnywhere scratchpad, authenticated posting and preserved Part A comment, and reported submitting the assignment. Grading remains pending. Never include private contact information or sensitive details in public guestbook messages.
-
-A responsive public portfolio introduction and separate authenticated scratchpad backed by **SQLite**. Built for the class assignment *Portfolio Website and Simple Web App in Python using Flask*.
+Built for the class assignment *Portfolio Website and Simple Web App in Python using Flask*. See the dated coursework milestone below for deployment and submission evidence.
 
 ![Project overview](docs/project-preview.svg)
 
 <!-- portfolio-public-update-20261202 -->
 ## Independent SQLite learning extension
 
-The proposed `/database-lab` route demonstrates real commit, rollback and primary-key constraint behaviour in a fresh in-memory database. It accepts only fixed fictional scenarios, not arbitrary SQL, and never writes to the coursework guestbook. No account or external AI service is required for the lab. Run the existing local Flask setup, open `http://127.0.0.1:5000/database-lab`, and run `python -m pytest -q`. This extension is separate from the submitted coursework milestone and has not been deployed to PythonAnywhere.
-
-## Public verification pathway
-
-[Portfolio public Trust Centre](https://authority-engine-app.vercel.app/about#trust) · [Dated public browser audit history](https://github.com/AndrewLamSingapore/authority-engine/actions/workflows/live-public-browser-evidence.yml) · [Ecosystem evidence profile](https://github.com/AndrewLamSingapore).
-
-Authority Engine's live browser evidence pipeline captures its public production surface using Chromium and WebKit. Its permanent navigation and recurring checks are tracked in [PR #181](https://github.com/AndrewLamSingapore/authority-engine/pull/181). These links are a shared discovery pathway, not a claim that this repository's latest deployed revision was tested by that pipeline. Inspect the owning project's source, current CI and deployment separately. No private data, runtime authority or product ownership is transferred.
+The `/database-lab` route demonstrates real commit, rollback and primary-key constraint behaviour in a fresh in-memory database. It accepts only fixed fictional scenarios, not arbitrary SQL, and never writes to the coursework guestbook. No account or external AI service is required for the lab. Run the existing local Flask setup, open `http://127.0.0.1:5000/database-lab`, and run `python -m pytest -q`. This extension is separate from the submitted coursework milestone and has not been deployed to PythonAnywhere.
 
 ## How it works — public engine and evidence
 
@@ -46,7 +38,7 @@ Authority Engine's live browser evidence pipeline captures its public production
 
 ## Wider portfolio
 
-This repository remains an independent Flask and SQLite coursework demonstration, not the canonical professional portfolio. Explore the [current professional portfolio](https://authority-engine-app.vercel.app/), [GitHub project directory and release register](https://github.com/AndrewLamSingapore/AndrewLamSingapore#my-work-and-study-journey), or [LinkedIn profile](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/). The Part B deployment was demonstrated by the learner on 3 December 2026.
+[Professional portfolio](https://authority-engine-app.vercel.app/) · [GitHub project directory and release register](https://github.com/AndrewLamSingapore/AndrewLamSingapore#my-work-and-study-journey) · [LinkedIn profile](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/).
 <!-- /portfolio-public-update-20261202 -->
 
 ## Mini Project B
@@ -195,15 +187,6 @@ This starter project is provided for learning and customisation. Replace placeho
 
 The coursework interface remains responsive and accessible; the [SVG project preview](docs/project-preview.svg) is a suitable lightweight visual aid. Use cinematic presentation only on the public portfolio surface, not in guestbook input or moderation. The GitHub source and externally hosted PythonAnywhere deployment are separate publication targets.
 
-<!-- portfolio-cinematic-alignment-20261202 -->
-## The wider journey — from experience to possibility
-
-Flask and SQLite coursework supporting the applied cloud learning journey. This is one chapter in Andrew Lam's wider work connecting operations experience, applied AI, scientific curiosity and ongoing cloud engineering learning.
-
-[Follow the cinematic journey](https://authority-engine-app.vercel.app/cinematic) · [Inspect operating evidence](https://authority-engine-app.vercel.app/evidence) · [Explore the complete GitHub portfolio](https://github.com/AndrewLamSingapore) · [Connect on LinkedIn](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/)
-
-Authority Engine's updated cinematic journey has merged and its Maxwell V2 revision was confirmed READY. Genesis V1–V7 remains a source candidate with a hosting gate; deployment and independent acceptance remain separate. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
-<!-- /portfolio-cinematic-alignment-20261202 -->
 
 ## Independent installation and database recovery / 独立安装与恢复
 
