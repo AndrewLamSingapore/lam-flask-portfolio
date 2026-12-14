@@ -57,6 +57,8 @@ Database ready: /home/YOUR_USERNAME/lam-flask-portfolio/instance/comments.db
 
 This is the replacement for the lecturer's MySQL instructions. Behind the scenes it calls `db.create_all()` within Flask's application context.
 
+For upgrades, back up the existing database and rerun `init-db` before reloading the application; this adds the login-attempt table without deleting comments or users. Keep the same private `SECRET_KEY` across workers. Login requests are limited to 20 per minute per server-observed address, using pseudonymized short-lived SQLite counters. Shared proxy addresses may share a limit; confirm the host's trusted client-address handling before deployment. Do not trust arbitrary forwarded headers. This is a bounded coursework safeguard, not distributed abuse protection.
+
 If you want to reproduce the lecturer's explicit Python REPL exercise, open `python` from this same folder and run:
 
 ```python

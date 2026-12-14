@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 from werkzeug.security import generate_password_hash, check_password_hash
-from flask_app import Comment, User, app, db
+from flask_app import Comment, LoginAttempt, User, app, db
 
 TEST_PASSWORD = "fixture-only-password"
 
@@ -68,6 +68,36 @@ def test_invalid_login(client):
     assert response.status_code == 401
     assert "Incorrect username or password" in response.get_data(as_text=True)
     assert client.post("/comments",data={"message":"forged"}).status_code == 403
+
+def test_login_throttle_shared_across_sessions_and_expires(client, monkeypatch):
+    monkeypatch.setitem(app.config, "LOGIN_ATTEMPTS_PER_MINUTE", 3)
+    monkeypatch.setattr("flask_app.time", lambda: 1205)
+
+    def attempt(browser, address, username="learner", password="wrong", forwarded=None):
+        headers = {"X-Forwarded-For": forwarded} if forwarded else {}
+        return browser.post("/login", data={"username": username, "password": password,
+            "csrf_token": token(browser, "/login")}, headers=headers,
+            environ_overrides={"REMOTE_ADDR": address})
+
+    address = "192.0.2.10"
+    other = app.test_client()
+    assert attempt(client, address).status_code == 401
+    assert attempt(other, address, username="unknown").status_code == 401
+    assert attempt(other, address, forwarded="192.0.2.99").status_code == 401
+    blocked = attempt(client, address, password=TEST_PASSWORD)
+    assert blocked.status_code == 429
+    assert blocked.headers["Retry-After"] == "55"
+    assert attempt(other, "192.0.2.11").status_code == 401
+    with app.app_context():
+        rows = LoginAttempt.query.all()
+        assert len(rows) == 2
+        assert sorted(row.attempts for row in rows) == [1, 3]
+        assert all(len(row.source) == 64 and address not in row.source for row in rows)
+    monkeypatch.setattr("flask_app.time", lambda: 1260)
+    assert attempt(client, address, password=TEST_PASSWORD).status_code == 302
+    with app.app_context():
+        assert LoginAttempt.query.count() == 1
+
 
 def test_login_requires_csrf(client):
     assert client.post("/login", data={"username":"learner","password":TEST_PASSWORD}).status_code == 400

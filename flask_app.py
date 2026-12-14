@@ -7,6 +7,7 @@ import os
 import secrets
 from datetime import datetime, timezone
 from pathlib import Path
+from time import time
 
 import click
 from sqlalchemy import inspect, text
@@ -32,9 +33,20 @@ app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE") == "1",
+    LOGIN_ATTEMPTS_PER_MINUTE=20,
 )
 
 db = SQLAlchemy(app)
+# Use a real password hash for unknown users without retaining a usable password.
+DUMMY_PASSWORD_HASH = generate_password_hash(secrets.token_hex(32))
+
+
+class LoginAttempt(db.Model):
+    """One short-lived counter per pseudonymized client address."""
+    __tablename__ = "login_attempt"
+    source = db.Column(db.String(64), primary_key=True)
+    window = db.Column(db.Integer, nullable=False)
+    attempts = db.Column(db.Integer, nullable=False)
 
 
 class User(db.Model):
@@ -131,15 +143,41 @@ def scratchpad():
     return render_template("scratchpad.html", comments=comments)
 
 
+def reserve_login_attempt() -> tuple[bool, int]:
+    """Atomically reserve a request in the shared SQLite minute window."""
+    now = int(time())
+    window = now // 60
+    key = app.secret_key
+    if isinstance(key, str):
+        key = key.encode()
+    # Never trust arbitrary forwarded headers or persist the raw client address.
+    source = hmac.digest(key, (request.remote_addr or "unknown").encode(), "sha256").hex()
+    db.session.execute(text("DELETE FROM login_attempt WHERE window < :window"), {"window": window})
+    result = db.session.execute(text(
+        "INSERT INTO login_attempt (source, window, attempts) VALUES (:source, :window, 1) "
+        "ON CONFLICT(source) DO UPDATE SET attempts = login_attempt.attempts + 1 "
+        "WHERE login_attempt.window = :window AND login_attempt.attempts < :limit"
+    ), {"source": source, "window": window, "limit": app.config["LOGIN_ATTEMPTS_PER_MINUTE"]})
+    allowed = result.rowcount == 1
+    db.session.commit()
+    return allowed, 60 - now % 60
+
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
         if not valid_csrf():
             abort(400)
+        allowed, retry_after = reserve_login_attempt()
+        if not allowed:
+            flash("Too many login attempts. Please try again shortly.", "error")
+            return render_template("login.html"), 429, {"Retry-After": str(retry_after)}
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
         user = User.query.filter_by(username=username).first() if 1 <= len(username) <= 40 else None
-        if user is not None and len(password) <= 256 and check_password_hash(user.password_hash, password):
+        password_hash = user.password_hash if user is not None else DUMMY_PASSWORD_HASH
+        password_valid = len(password) <= 256 and check_password_hash(password_hash, password)
+        if user is not None and password_valid:
             session.clear()
             session["user_id"] = user.id
             return redirect(url_for("scratchpad"))
