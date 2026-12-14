@@ -1,4 +1,8 @@
+[![Lam Flask Portfolio](docs/repository-banner.svg)](https://lamportfolio.pythonanywhere.com/)
+
 # Lam 的 Flask 作品集 —— 迷你项目 B：带数据库的 Web 应用
+
+**构建、认证、持久化、验证。**
 
 > English: [README.md](README.md)
 
