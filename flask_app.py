@@ -7,9 +7,11 @@ import os
 import secrets
 from datetime import datetime, timezone
 from pathlib import Path
+from time import time
 
 import click
 from sqlalchemy import inspect, text
+from sqlalchemy.dialects.sqlite import insert
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
 from flask_sqlalchemy import SQLAlchemy
@@ -53,6 +55,43 @@ class Comment(db.Model):
     author = db.Column(db.String(40), nullable=False)
     body = db.Column(db.String(500), nullable=False)
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+
+
+# Bound password verification for this small SQLite-backed coursework app.
+# The WSGI peer address is used as supplied by the hosting server; never
+# trust a client-provided forwarding header here.
+LOGIN_WINDOW_SECONDS = 60
+LOGIN_MAX_ATTEMPTS = 10
+_DUMMY_PASSWORD_HASH = generate_password_hash(secrets.token_urlsafe(32))
+
+
+class LoginAttempt(db.Model):
+    """Short-lived, keyed peer identifiers; no passwords or raw addresses."""
+    __tablename__ = "login_attempt"
+    source = db.Column(db.String(64), primary_key=True)
+    window = db.Column(db.Integer, primary_key=True)
+    attempts = db.Column(db.Integer, nullable=False)
+
+
+def reserve_login_attempt():
+    """Atomically reserve a bounded verification attempt across app workers."""
+    now = int(time())
+    window = now // LOGIN_WINDOW_SECONDS
+    source = hmac.new(
+        app.config["SECRET_KEY"].encode(),
+        (request.remote_addr or "unknown").encode(),
+        "sha256",
+    ).hexdigest()
+    db.session.execute(db.delete(LoginAttempt).where(LoginAttempt.window < window))
+    statement = insert(LoginAttempt).values(source=source, window=window, attempts=1)
+    statement = statement.on_conflict_do_update(
+        index_elements=[LoginAttempt.source, LoginAttempt.window],
+        set_={"attempts": LoginAttempt.attempts + 1},
+        where=LoginAttempt.attempts < LOGIN_MAX_ATTEMPTS,
+    )
+    allowed = db.session.execute(statement).rowcount == 1
+    db.session.commit()
+    return allowed, LOGIN_WINDOW_SECONDS - now % LOGIN_WINDOW_SECONDS
 
 
 def csrf_token() -> str:
@@ -136,10 +175,16 @@ def login():
     if request.method == "POST":
         if not valid_csrf():
             abort(400)
+        allowed, retry_after = reserve_login_attempt()
+        if not allowed:
+            flash("Too many sign-in attempts. Try again shortly.", "error")
+            return render_template("login.html"), 429, {"Retry-After": str(retry_after)}
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
         user = User.query.filter_by(username=username).first() if 1 <= len(username) <= 40 else None
-        if user is not None and len(password) <= 256 and check_password_hash(user.password_hash, password):
+        password_hash = user.password_hash if user is not None else _DUMMY_PASSWORD_HASH
+        verified = len(password) <= 256 and check_password_hash(password_hash, password)
+        if user is not None and verified:
             session.clear()
             session["user_id"] = user.id
             return redirect(url_for("scratchpad"))
