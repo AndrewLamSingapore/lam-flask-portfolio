@@ -6,7 +6,7 @@
 
 ## First-time visitor
 
-A Flask and SQLite coursework web app that demonstrates login, logout, a public guestbook and persistent records. Open the coursework demo to inspect the interface, or follow the assignment guide to reproduce authentication and storage locally. Andrew Lam's professional portfolio is a separate site.
+A Flask and SQLite coursework project demonstrating user authentication and persistent records. View the coursework demo or follow the assignment guide to reproduce it locally. For professional experience and current projects, use Authority Engine.
 
 [Open coursework demo](https://lamportfolio.pythonanywhere.com/) · [Read the assignment guide](MINI_PROJECT_B.md) · [Professional portfolio](https://authority-engine-app.vercel.app/)
 
