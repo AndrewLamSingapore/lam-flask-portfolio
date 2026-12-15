@@ -8,7 +8,7 @@
 
 ## 初次访问
 
-这是使用 Flask 和 SQLite 的课程作业演示，涵盖 Web 开发、身份认证与数据库持久化。它不是 Andrew Lam 的正式专业作品集。
+这是一个基于 Flask 和 SQLite 的课程 Web 应用，演示登录、退出、公开留言簿及数据持久化。打开课程演示查看界面，或按作业指南在本地复现身份认证和数据存储。Andrew Lam 的正式专业作品集是独立网站。
 
 [打开课程演示](https://lamportfolio.pythonanywhere.com/) · [作业指南](MINI_PROJECT_B.md) · [专业作品集](https://authority-engine-app.vercel.app/)
 
