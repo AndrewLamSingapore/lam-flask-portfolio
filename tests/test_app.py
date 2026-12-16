@@ -130,6 +130,45 @@ def test_logout(client):
     assert 'action="/comments"' not in client.get("/scratchpad").get_data(as_text=True)
     assert client.get("/logout").status_code == 405
 
+def test_authenticated_session_expires_without_sliding(client, monkeypatch):
+    monkeypatch.setattr(flask_app, "time", lambda: 1000)
+    sign_in(client)
+    t = token(client)
+    monkeypatch.setattr(flask_app, "time", lambda: 1000 + flask_app.AUTH_SESSION_SECONDS - 1)
+    assert "Signed in as" in client.get("/scratchpad").get_data(as_text=True)
+    monkeypatch.setattr(flask_app, "time", lambda: 1000 + flask_app.AUTH_SESSION_SECONDS)
+    assert client.post("/comments", data={"csrf_token": t, "message": "expired session"}).status_code == 403
+    assert count() == 0
+    with client.session_transaction() as state:
+        assert "user_id" not in state and "authenticated_at" not in state
+    sign_in(client)
+    assert post(client, "fresh session").status_code == 302
+    assert count() == 1
+
+
+@pytest.mark.parametrize("issued", [None, True, "1000", 1001])
+def test_invalid_or_future_session_timestamp_fails_closed(client, monkeypatch, issued):
+    monkeypatch.setattr(flask_app, "time", lambda: 1000)
+    sign_in(client)
+    with client.session_transaction() as state:
+        if issued is None:
+            state.pop("authenticated_at")
+        else:
+            state["authenticated_at"] = issued
+    assert client.post("/comments", data={"message": "invalid session"}).status_code == 403
+    assert count() == 0
+
+
+def test_sql_like_username_is_data_not_query_syntax(client):
+    response = client.post("/login", data={
+        "username": "learner' OR '1'='1", "password": TEST_PASSWORD,
+        "csrf_token": token(client, "/login"),
+    })
+    assert response.status_code == 401
+    assert client.post("/comments", data={"message": "not signed in"}).status_code == 403
+    assert count() == 0
+
+
 def test_logout_requires_csrf(client):
     sign_in(client)
     assert client.post("/logout").status_code == 400
