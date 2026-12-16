@@ -21,3 +21,7 @@ Review findings against the exact affected revision. Separate source review, iso
 The source uses a SQLite-backed fixed window (10 CSRF-valid sign-in attempts per WSGI peer address per minute), with atomic reservation before password verification. Unknown accounts use a dummy password hash. Expired counters are pruned on subsequent sign-in attempts; the database stores keyed address digests rather than raw addresses. Client-supplied forwarding headers are not trusted. A shared reverse-proxy peer can share a budget, and distributed abuse is not prevented. Production ingress needs its own independently configured rate limiting.
 
 Before deploying this source to an existing installation, back up the database and run the additive `python -m flask --app flask_app init-db` command, then reload the application. The submitted coursework and hosted database are not modified by this source change.
+
+## Authenticated session lifetime
+
+Authenticated sessions expire eight hours after successful sign-in, regardless of activity. Missing, invalid or future authentication timestamps are rejected. Existing signed-in browser sessions without the new timestamp require a fresh sign-in after deployment. This is an absolute lifetime, not server-side revocation of a copied signed cookie; keep the signing key private and use HTTPS with secure cookies on hosted deployments.

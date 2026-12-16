@@ -62,6 +62,7 @@ class Comment(db.Model):
 # trust a client-provided forwarding header here.
 LOGIN_WINDOW_SECONDS = 60
 LOGIN_MAX_ATTEMPTS = 10
+AUTH_SESSION_SECONDS = 8 * 60 * 60
 _DUMMY_PASSWORD_HASH = generate_password_hash(secrets.token_urlsafe(32))
 
 
@@ -116,9 +117,17 @@ def inject_site_settings():
 
 @app.before_request
 def load_user():
+    g.user = None
     user_id = session.get("user_id")
-    g.user = db.session.get(User, user_id) if isinstance(user_id, int) else None
-    if user_id is not None and g.user is None:
+    if user_id is None:
+        return
+    issued = session.get("authenticated_at")
+    now = int(time())
+    if type(user_id) is not int or type(issued) is not int or not 0 <= now - issued < AUTH_SESSION_SECONDS:
+        session.clear()
+        return
+    g.user = db.session.get(User, user_id)
+    if g.user is None:
         session.clear()
 
 
@@ -187,6 +196,7 @@ def login():
         if user is not None and verified:
             session.clear()
             session["user_id"] = user.id
+            session["authenticated_at"] = int(time())
             return redirect(url_for("scratchpad"))
         flash("Incorrect username or password.", "error")
         return render_template("login.html"), 401
