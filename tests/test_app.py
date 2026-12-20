@@ -262,3 +262,27 @@ def test_public_discovery_excludes_guestbook(client):
         assert 'application/ld+json' in page.get_data(as_text=True)
     for path in ("/login", "/scratchpad", "/does-not-exist"):
         assert client.get(path).headers["X-Robots-Tag"] == "noindex, nofollow"
+
+
+@pytest.mark.parametrize("path", ["/", "/database-lab?scenario=commit", "/database-lab?scenario=rollback", "/database-lab?scenario=constraint"])
+def test_public_editorial_markup_has_no_disclosure_controls(client, path):
+    from html.parser import HTMLParser
+
+    class PublicMarkup(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.violations = []
+
+        def handle_starttag(self, tag, attrs):
+            attributes = dict(attrs)
+            if tag in {"details", "summary"}:
+                self.violations.append(tag)
+            if tag in {"h1", "h2", "h3", "h4", "h5", "h6", "p", "article", "section", "figcaption"}:
+                if "hidden" in attributes or attributes.get("aria-hidden") == "true":
+                    self.violations.append(tag + ": hidden")
+
+    response = client.get(path)
+    assert response.status_code == 200
+    parser = PublicMarkup()
+    parser.feed(response.get_data(as_text=True))
+    assert not parser.violations, parser.violations
